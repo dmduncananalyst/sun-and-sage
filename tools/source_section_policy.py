@@ -119,10 +119,13 @@ def approved_loan_resources(document, route):
             siblings = node['parent']['children']
             position = next(i for i, sibling in enumerate(siblings) if sibling is node)
             heading, listing = children[-2:]
+            options_above = any('data-loan-options' in sibling['attrs']
+                                for sibling in siblings[:position])
+            options_below = (position + 1 < len(siblings)
+                             and 'data-loan-options' in siblings[position + 1]['attrs'])
             if (heading['tag'] == 'h2' and listing['tag'] == 'ul'
                     and 'data-loan-resources' in listing['attrs']
-                    and position + 1 < len(siblings)
-                    and 'data-loan-options' in siblings[position + 1]['attrs']):
+                    and (options_above or options_below)):
                 return {heading['start'], listing['start']}
         closing = next((i for i in range(len(children) - 1, -1, -1)
                         if children[i]['tag'] == 'h2'), -1)
