@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths-ignore: ['**/*-audit/**', 'multilingual/translations.json']
   workflow_dispatch:
+    inputs:
+      generate_translations:
+        description: Generate missing translations using the approved cloud workflow
+        type: boolean
+        default: false
 permissions:
   contents: write
   id-token: write
@@ -27,7 +32,7 @@ jobs:
       - run: python -m unittest discover -s multilingual/tests -v
       - run: node multilingual/tests/test_browser.cjs
       - name: Require existing cloud connection
-        if: vars.DOMMYDOM_TRANSLATION_PHASE_APPROVED == 'true'
+        if: (github.event_name == 'workflow_dispatch' && inputs.generate_translations && vars.DOMMYDOM_TRANSLATION_PHASE_APPROVED == 'true')
         env:
           PROJECT: ${{ vars.GOOGLE_CLOUD_PROJECT }}
           PROVIDER: ${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}
@@ -35,18 +40,18 @@ jobs:
         run: |
           test -n "$PROJECT" && test -n "$PROVIDER" && test -n "$ACCOUNT" || { echo 'Existing Google project and GitHub OIDC connection are missing'; exit 1; }
       - uses: google-github-actions/auth@v2
-        if: vars.DOMMYDOM_TRANSLATION_PHASE_APPROVED == 'true'
+        if: (github.event_name == 'workflow_dispatch' && inputs.generate_translations && vars.DOMMYDOM_TRANSLATION_PHASE_APPROVED == 'true')
         with:
           workload_identity_provider: ${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GOOGLE_SERVICE_ACCOUNT }}
       - name: Generate only missing translations
-        if: vars.DOMMYDOM_TRANSLATION_PHASE_APPROVED == 'true'
+        if: (github.event_name == 'workflow_dispatch' && inputs.generate_translations && vars.DOMMYDOM_TRANSLATION_PHASE_APPROVED == 'true')
         env:
           GOOGLE_CLOUD_PROJECT: ${{ vars.GOOGLE_CLOUD_PROJECT }}
           DOMMYDOM_ALLOW_PAID_TRANSLATION: ${{ vars.DOMMYDOM_ALLOW_PAID_TRANSLATION }}
         run: python -m multilingual.translate
       - name: Save completed translations even if quota stops a batch
-        if: always() && vars.DOMMYDOM_TRANSLATION_PHASE_APPROVED == 'true'
+        if: always() && (github.event_name == 'workflow_dispatch' && inputs.generate_translations && vars.DOMMYDOM_TRANSLATION_PHASE_APPROVED == 'true')
         run: |
           git config user.name 'DommyDom translation automation'
           git config user.email 'translation-bot@users.noreply.github.com'
@@ -56,10 +61,10 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Build authorized translated release
-        if: vars.DOMMYDOM_TRANSLATION_PHASE_APPROVED == 'true'
+        if: (github.event_name == 'workflow_dispatch' && inputs.generate_translations && vars.DOMMYDOM_TRANSLATION_PHASE_APPROVED == 'true')
         run: python -m multilingual.site build
       - name: Package existing English and saved translated pages
-        if: vars.DOMMYDOM_TRANSLATION_PHASE_APPROVED != 'true'
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.generate_translations && vars.DOMMYDOM_TRANSLATION_PHASE_APPROVED == 'true') }}
         run: python -m multilingual.build_existing --output dist
       - name: Verify saved production pages and citation policy
         run: python tools/verify-public-pages.py

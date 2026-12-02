@@ -42,6 +42,11 @@ check('internal resource navigation preserved',
       policy.clean(document('<h2>Resources</h2><ul><li><a href="guide.html">Guide</a></li></ul>'),'about.html')==
       document('<h2>Resources</h2><ul><li><a href="guide.html">Guide</a></li></ul>'))
 check('considerations outside loan hub still follow citation policy',policy.clean(document(reference),'considerations.html')==document(''))
+education=document('<article class="ss4711-copy">'+loan_resources.replace('<ul>', '<ul data-educational-resources>')+'</article>')
+for route in ('considerations/investments.html','es/considerations/selling/closing-costs-for-sellers.html'):
+    check('approved educational resources stay on '+route,policy.clean(education,route)==education)
+check('educational resource marker does not exempt unrelated routes',
+      'example.gov' not in policy.clean(education,'considerations/selling/unlisted.html'))
 check('translated standard page cleaned','references' not in policy.clean(document(reference.replace('References','Fuentes')),'es/locations/example.html'))
 ordinary=document('<h1>Source records</h1><p>Keep source documents for 3 years where appropriate.</p><a href="services.html">Services</a><a href="https://business.example/contact">Business contact</a>')
 check('ordinary numbers business links legal notices preserved',policy.clean(ordinary,'about.html')==ordinary)

@@ -37,11 +37,24 @@ html body main#main#main#main#main#main.ss4711-article:has(> .loanHubHero) {
   padding-top: 0 !important;
 }
 
+/* Give loan detail titles the same external gap as the neighboring article panels. */
+html:root:has(link[rel="canonical"][href*="/considerations/loan/"]:not([href$="/considerations/loan/"]))
+  body main#main#main#main#main#main.ss4711-article:has(> .loanHubHero),
+html body main#main#main#main#main#main.ss4711-article[data-educational-title-spacing]:has(> .loanHubHero) {
+  padding-block-start: clamp(20px, 3vw, 40px) !important;
+}
+
 html body main#main.ss4711-article > .loanHubHero {
   --article-inline-gutter: 20px;
   --loan-hero-width: min(100% + 2 * var(--article-inline-gutter), 980px);
   width: var(--loan-hero-width);
   margin-inline: calc((100% - var(--loan-hero-width)) / 2) !important;
+}
+
+/* Keep translated option labels from widening the calculator on mobile. */
+[data-real-estate-calculator] :is(input, select) {
+  max-inline-size: 100%;
+  box-sizing: border-box;
 }
 
 /* Separate independent loan article panels with the site's responsive section spacing. */
@@ -88,7 +101,7 @@ html body.ss18 main#main#main#main#main.ss4711-article > [data-loan-options] > .
   }
 }
 
-html body.ss18 main#main#main#main#main.ss4711-article > [data-loan-options] {
+html body.ss18 main#main#main#main#main.ss4711-article > :is([data-loan-options], [data-investment-options]) {
   --loan-card-panel-width: min(1500px, calc(100vw - 48px));
   width: var(--loan-card-panel-width) !important;
   max-width: 1500px !important;
@@ -96,7 +109,7 @@ html body.ss18 main#main#main#main#main.ss4711-article > [data-loan-options] {
 }
 
 @media (max-width: 800px) {
-  html body.ss18 main#main#main#main#main.ss4711-article > [data-loan-options] {
+  html body.ss18 main#main#main#main#main.ss4711-article > :is([data-loan-options], [data-investment-options]) {
     --loan-card-panel-width: calc(100vw - 32px);
   }
 }
@@ -154,5 +167,51 @@ html body.ss18 main#main#main#main#main.ss4711-article > [data-loan-options] > .
 
   html body.ss18 main#main#main#main#main .considerations-grid:has(> a[href$="considerations/loan/"]) > .consideration-card > p {
     flex-grow: 1;
+  }
+}
+
+/* Keep directory summaries under their card grids. */
+main.ss4711-article > [data-investment-options] + .ss4711-copy {
+  margin-block-start: clamp(20px, 3vw, 40px);
+}
+
+.educational-directory-list {
+  padding-inline-start: 2em;
+}
+
+.educational-directory-list > li {
+  margin-block: .5em;
+}
+
+.educational-directory-list > li::marker {
+  content: counter(list-item) ")  ";
+}
+
+[data-loan-application] {
+  text-align: center;
+}
+
+/* Use the Investments title section's external spacing for the shared title design. */
+html:root body.ss18 main#main#main#main#main#main#main#main#main#main#main:has(> .loanHubHero.v27-title-block) {
+  --title-section-gap: clamp(20px, 3vw, 40px);
+  padding-block-start: var(--title-section-gap) !important;
+}
+html:root body.ss18 main#main#main#main#main#main#main#main#main#main#main > .loanHubHero.v27-title-block {
+  margin-block: 0 !important;
+}
+html:root body.ss18 main#main#main#main#main#main#main#main#main#main#main > .loanHubHero.v27-title-block + * {
+  margin-block-start: var(--title-section-gap) !important;
+}
+
+/* Connect the existing bordered card sections at the mobile breakpoint. */
+@media (max-width: 600px) {
+  html:root body.ss18 main#main#main#main#main#main#main#main#main#main#main :is(.loanHubItem, .consideration-card)
+    > :is(.ss18-card-photo, .consideration-photo) + :is(.final-static-answer, .loanTitle, h2) {
+    border-block-start: 2px solid #48533e !important;
+    inline-size: 100% !important;
+    box-sizing: border-box;
+  }
+  html:root body.ss18 main#main#main#main#main#main#main#main#main#main#main .consideration-card > :is(p, .consideration-more) {
+    border-block-start: 2px solid #48533e !important;
   }
 }

@@ -4,7 +4,7 @@
   color: #343c32;
   text-align: center;
 }
-.guide-page h1, .guide-page h2, #guide-request h2 {
+.guide-page h1, .guide-page h2, :is(#guide-request, #zillow-guide-request) h2 {
   margin: 0 0 .85rem;
   color: #343c32;
 }
@@ -27,7 +27,7 @@
   border-radius: .375rem;
 }
 .guide-card small { display: block; margin-block-start: .625rem; }
-html body #main.guide-page #guide-open {
+html body #main.guide-page :is(#guide-open, #zillow-guide-open) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -41,12 +41,12 @@ html body #main.guide-page #guide-open {
   font-weight: 600;
   cursor: pointer;
 }
-html body #main.guide-page #guide-open:hover { background: #343c32 !important; }
-html body #main.guide-page #guide-open:focus-visible {
+html body #main.guide-page :is(#guide-open, #zillow-guide-open):hover { background: #343c32 !important; }
+html body #main.guide-page :is(#guide-open, #zillow-guide-open):focus-visible {
   outline: 3px solid #48533e !important;
   outline-offset: 3px;
 }
-#guide-request {
+:is(#guide-request, #zillow-guide-request) {
   position: fixed;
   inset: 0;
   width: min(36rem, calc(100% - 2rem));
@@ -60,13 +60,27 @@ html body #main.guide-page #guide-open:focus-visible {
   background: #faf7ef;
   color: #343c32;
 }
-#guide-request::backdrop { background: rgb(36 45 34 / 65%); }
+:is(#guide-request, #zillow-guide-request)::backdrop { background: rgb(36 45 34 / 65%); }
 .guide-dialog-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
-#guide-request .guide-close { min-width: 44px; min-height: 44px; padding: 0; flex: none; }
-#guide-request p { margin-block: 0 .75rem; }
-#guide-request .hs-form-frame { min-height: 14rem; }
-#guide-confirmation { padding: .75rem; background: #e4e9dc; border-inline-start: 3px solid #48533e; }
+:is(#guide-request, #zillow-guide-request) .guide-close { min-width: 44px; min-height: 44px; padding: 0; flex: none; }
+:is(#guide-request, #zillow-guide-request) p { margin-block: 0 .75rem; }
+:is(#guide-request, #zillow-guide-request) .hs-form-frame { min-height: 14rem; }
+:is(#guide-confirmation, #zillow-guide-confirmation) { padding: .75rem; background: #e4e9dc; border-inline-start: 3px solid #48533e; }
 
 html:root body.ss18:has(main.guide-page) footer#dd-site-footer#dd-site-footer {
   margin-block-start: clamp(1.5rem, 4vw, 3rem) !important;
+}
+
+.guide-grid {
+  display: grid;
+  gap: clamp(1rem, 3vw, 1.75rem);
+  width: min(100%, 65.75rem);
+  margin-inline: auto;
+}
+.guide-grid > .guide-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+@media (min-width: 821px) {
+  .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -1,4 +1,4 @@
-"""Keep citations on blog posts and approved resources on loan guides.
+"""Keep citations on blog posts and approved resources on educational guides.
 
 Source spans are removed without reserializing approved page content. Ordinary
 uses of words such as income sources, source records, and a design sourcing step
@@ -134,10 +134,240 @@ def approved_loan_resources(document, route):
     return set()
 
 
+EDUCATIONAL_RESOURCE_ROUTES = frozenset("""
+considerations/investments.html
+considerations/grants/workforce-initiative-subsidy-for-homeownership.html
+considerations/grants/inglewood-homeownership-initiative.html
+considerations/grants/tribal-hud-vash-program.html
+considerations/grants/bureau-of-indian-affairs-housing-improvement-program-hip.html
+considerations/grants/california-tribal-homeless-housing-assistance-and-prevention-grant-program.html
+considerations/grants/california-tribal-multifamily-finance-funding.html
+considerations/grants/hud-indian-housing-block-grant-program-ihbg.html
+considerations/grants/hud-indian-housing-block-grant-competitive-program.html
+considerations/grants/indian-community-development-block-grant-single-purpose-program.html
+considerations/grants/indian-community-development-block-grant-imminent-threat-program.html
+considerations/grants/hud-emergency-solutions-grants-program.html
+considerations/grants/california-homeless-housing-assistance-and-prevention-grant-program.html
+considerations/grants/hud-housing-opportunities-for-persons-with-aids-hopwa.html
+considerations/grants/hud-continuum-of-care-program.html
+considerations/grants/federal-home-loan-bank-affordable-housing-program-ahp.html
+considerations/grants/national-housing-trust-fund-program.html
+considerations/grants/california-no-place-like-home-program.html
+considerations/grants/san-diego-housing-commission-adu-finance-program.html
+considerations/grants/california-homekey-program.html
+considerations/grants/california-tribal-homekey-program.html
+considerations/grants/california-infill-infrastructure-grant-program.html
+considerations/grants/california-prohousing-incentive-program.html
+considerations/grants/fema-flood-mitigation-assistance-grant.html
+considerations/grants/hud-green-and-resilient-retrofit-program.html
+considerations/grants/california-local-housing-trust-fund-program.html
+considerations/grants/california-permanent-local-housing-allocation-program.html
+considerations/grants/fema-flood-mitigation-assistance-swift-current.html
+considerations/grants/fema-hazard-mitigation-grant-program-hmgp.html
+considerations/grants/earthquake-multi-unit-retrofit-grant.html
+considerations/grants/california-low-income-weatherization-multifamily-program.html
+considerations/grants/california-certified-local-government-grants.html
+considerations/grants/african-american-cultural-heritage-action-fund.html
+considerations/grants/national-fund-for-sacred-places.html
+considerations/grants/american-red-cross-disaster-financial-assistance.html
+considerations/grants/ladwp-water-conservation-rebates.html
+considerations/grants/ladwp-high-efficiency-toilet-rebate.html
+considerations/grants/ladwp-high-efficiency-clothes-washer-rebate.html
+considerations/grants/save-americas-treasures-grant-program.html
+considerations/grants/national-park-service-historic-preservation-fund.html
+considerations/grants/national-trust-preservation-funds.html
+considerations/grants/socal-watersmart-residential-rebate-program.html
+considerations/grants/solano-county-lead-paint-abatement-program.html
+considerations/grants/ventura-county-lead-abatement-program.html
+considerations/grants/metropolitan-water-district-turf-replacement-rebate.html
+considerations/grants/federal-homeowner-assistance-fund.html
+considerations/grants/california-small-community-wastewater-funding-program.html
+considerations/grants/california-safe-and-affordable-funding-for-equity-and-resilience-program-safer.html
+considerations/grants/california-drinking-water-state-revolving-fund-principal-forgiveness-assistance.html
+considerations/grants/hud-community-development-block-grant-disaster-recovery-program-cdbg-dr.html
+considerations/grants/fema-displacement-assistance.html
+considerations/grants/california-wildfire-mitigation-program.html
+considerations/grants/california-mortgage-relief-program.html
+considerations/grants/fema-rental-assistance.html
+considerations/grants/fema-other-needs-assistance.html
+considerations/grants/california-state-supplemental-grant-program.html
+considerations/grants/recoverca-housing-recovery-program.html
+considerations/grants/hud-older-adults-home-modification-grant-program.html
+considerations/grants/fema-individuals-and-households-program.html
+considerations/grants/fema-home-repair-assistance.html
+considerations/grants/fema-home-replacement-assistance.html
+considerations/grants/sacramento-lead-hazard-reduction-grant-program.html
+considerations/grants/santa-clara-county-lead-safe-homes-program.html
+considerations/grants/san-francisco-lead-hazard-remediation-program.html
+considerations/grants/san-diego-lead-safety-and-healthy-homes-program.html
+considerations/grants/fema-hazard-mitigation-grant-program-post-fire.html
+considerations/grants/hud-lead-hazard-reduction-grant-program.html
+considerations/grants/hud-lead-hazard-reduction-demonstration-grant-program.html
+considerations/grants/los-angeles-county-lead-free-homes-program.html
+considerations/grants/liheap-weatherization-services.html
+considerations/grants/bayren-energy-efficiency-rebates.html
+considerations/grants/earthquake-multi-unit-retrofit-grant-emr.html
+considerations/grants/fema-hazard-mitigation-grant-program.html
+considerations/grants/residential-solar-and-storage-equity-program.html
+considerations/grants/solar-on-multifamily-affordable-housing-program-somah.html
+considerations/grants/california-low-income-weatherization-program-solar-assistance.html
+considerations/grants/grid-alternatives-solar-installation-assistance.html
+considerations/grants/southern-california-edison-energy-savings-assistance-program.html
+considerations/grants/socalgas-energy-savings-assistance-program.html
+considerations/grants/disadvantaged-communities-single-family-solar-homes-dac-sash.html
+considerations/grants/self-generation-incentive-program-sgip.html
+considerations/grants/home-efficiency-rebates-homes.html
+considerations/grants/tech-clean-california-incentive-program.html
+considerations/grants/california-woodsmoke-reduction-program.html
+considerations/grants/ladwp-home-energy-improvement-program.html
+considerations/grants/california-low-income-weatherization-program.html
+considerations/grants/long-beach-home-improvement-roof-grant-program.html
+considerations/grants/pasadena-maintenance-assistance-homeowners-mash.html
+considerations/grants/home-electrification-and-appliance-rebates-hear.html
+considerations/grants/hud-cdbg-residential-rehabilitation-program.html
+considerations/grants/california-calhome-owner-occupied-rehabilitation-assistance.html
+considerations/grants/earthquake-brace-bolt-grant.html
+considerations/grants/earthquake-soft-story-grant.html
+considerations/grants/usda-housing-preservation-grant.html
+considerations/grants/usda-rural-housing-site-programs.html
+considerations/grants/usda-rural-decentralized-water-systems-grant.html
+considerations/grants/rebuilding-together-home-repair-program.html
+considerations/grants/officer-next-door-housing-assistance.html
+considerations/grants/firefighter-next-door-housing-assistance.html
+considerations/grants/usda-rural-disaster-home-repair-grant.html
+considerations/grants/usda-mutual-self-help-housing-technical-assistance-grant.html
+considerations/grants/hud-good-neighbor-next-door-program.html
+considerations/grants/teacher-next-door-housing-grant-and-assistance-program.html
+considerations/grants/gsfa-platinum-select-assistance-program.html
+considerations/grants/homes-for-heroes-rewards-program.html
+considerations/grants/habitat-for-humanity-aging-in-place-program.html
+considerations/grants/weatherization-assistance-program.html
+considerations/grants/energy-savings-assistance-program.html
+considerations/grants/earthquake-brace-bolt-supplemental-grant.html
+considerations/grants/rebuilding-together-safe-at-home-program.html
+considerations/grants/habitat-for-humanity-critical-home-repair-program.html
+considerations/grants/hud-section-202-supportive-housing.html
+considerations/grants/older-adults-home-modification-grant-program.html
+considerations/grants/hud-section-811-supportive-housing.html
+considerations/grants/california-independent-living-services.html
+considerations/grants/medi-cal-environmental-accessibility-adaptations.html
+considerations/grants/los-angeles-handyworker-program.html
+considerations/grants/purple-heart-homes-veterans-aging-in-place-program.html
+considerations/grants/homes-for-our-troops-housing-program.html
+considerations/grants/gary-sinise-foundation-rise-program.html
+considerations/grants/habitat-for-humanity-veterans-build-program.html
+considerations/grants/supportive-services-for-veteran-families.html
+considerations/grants/california-veterans-housing-and-homelessness-prevention-program.html
+considerations/grants/home-depot-foundation-veteran-housing-grants-program.html
+considerations/grants/operation-homefront-critical-financial-assistance.html
+considerations/grants/va-specially-adapted-housing-grant.html
+considerations/grants/va-special-home-adaptation-grant.html
+considerations/grants/va-temporary-residence-adaptation-grant.html
+considerations/grants/va-home-improvements-structural-alterations-grant.html
+considerations/grants/national-homebuyers-fund-down-payment-assistance.html
+considerations/grants/california-calhome-program.html
+considerations/grants/hud-home-investment-partnerships-program.html
+considerations/grants/joe-serna-jr-farmworker-housing-grant.html
+considerations/grants/sacramento-association-of-realtors-first-time-homebuyer-grant.html
+considerations/grants/bank-of-america-americas-home-grant.html
+considerations/grants/wells-fargo-homebuyer-access-grant.html
+considerations/grants/us-bank-access-home-loan-assistance.html
+considerations/grants/san-diego-low-income-closing-cost-grant.html
+considerations/grants/san-diego-middle-income-closing-cost-grant.html
+considerations/grants/california-association-of-realtors-pathway-to-home-grant.html
+considerations/grants/bank-of-america-down-payment-grant.html
+considerations/grants/chase-homebuyer-grant.html
+considerations/grants/ladwp-turf-replacement-rebate.html
+considerations/grants/long-beach-first-time-homebuyer-assistance-program.html
+considerations/grants/los-angeles-county-greenline-home-program.html
+considerations/grants/usda-section-504-home-repair-grant.html
+considerations/grants/middle-income-downpayment-assistance.html
+considerations/buying/first-time-home-buyer.html
+considerations/buying/closing-costs-for-buyers.html
+considerations/investments/real-estate-investing.html
+considerations/investments/real-estate-investment-trusts.html
+considerations/selling/capital-gains-taxes-when-selling-a-house.html
+considerations/selling/closing-costs-for-sellers.html
+considerations/selling/selling-a-house-checklist.html
+considerations/selling/selling-a-house-in-poor-condition.html
+considerations/selling/selling-a-house-without-a-realtor.html
+considerations/selling/selling-an-inherited-house.html
+considerations/selling/selling-your-house-fast.html
+considerations/selling/selling-your-house-for-cash.html
+considerations/calculators/mortgage-payment-calculator.html
+considerations/calculators/mortgage-payoff-calculator.html
+considerations/calculators/home-affordability-calculator.html
+considerations/calculators/home-equity-loan-calculator.html
+considerations/calculators/heloc-calculator.html
+considerations/calculators/home-equity-calculator.html
+considerations/calculators/closing-cost-calculator.html
+considerations/calculators/buyer-closing-cost-calculator.html
+considerations/calculators/seller-closing-cost-calculator.html
+considerations/calculators/down-payment-and-closing-costs-calculator.html
+considerations/calculators/seller-net-proceeds-calculator.html
+considerations/calculators/fha-loan-closing-costs-calculator.html
+considerations/calculators/va-loan-closing-costs-calculator.html
+considerations/calculators/cash-closing-cost-calculator.html
+considerations/programs/calhfa-myaccess-assistance-program.html
+considerations/programs/calhfa-zero-interest-program-zip.html
+considerations/programs/california-credit-union-zero-closing-cost-mortgage.html
+considerations/programs/calplus-access-fha-loan-program.html
+considerations/programs/calplus-conventional-loan-program.html
+considerations/programs/calplus-fha-loan-program.html
+considerations/programs/calready-conventional-loan-program.html
+considerations/programs/calready-fha-loan-program.html
+considerations/programs/calvet-home-loan-program.html
+considerations/programs/chenoa-fund-forgivable-down-payment-assistance.html
+considerations/programs/chenoa-fund-repayable-down-payment-assistance.html
+considerations/programs/citi-lender-paid-assistance-program.html
+considerations/programs/citi-mortgage-relationship-pricing-program.html
+considerations/programs/excite-credit-union-closing-cost-credit-fast-track-rewards.html
+considerations/programs/fha-adjustable-rate-mortgage-program.html
+considerations/programs/fha-condominium-mortgage-program.html
+considerations/programs/fha-energy-efficient-mortgage-program.html
+considerations/programs/fha-section-203h-disaster-victims-mortgage.html
+considerations/programs/fha-title-i-manufactured-home-loan-program.html
+considerations/programs/fha-title-i-property-improvement-loan-program.html
+considerations/programs/first-us-community-credit-union-closing-cost-assistance.html
+considerations/programs/golden-1-on-my-way-closing-cost-credit.html
+considerations/programs/gsfa-golden-opportunities-program.html
+considerations/programs/gsfa-platinum-program.html
+considerations/programs/habitat-la-affordable-homeownership.html
+considerations/programs/habitat-la-downpayment-assistance-program.html
+considerations/programs/hacla-section-8-homeownership-program.html
+considerations/programs/lancaster-first-time-home-buyer-assistance.html
+considerations/programs/los-angeles-county-hop150-program.html
+considerations/programs/los-angeles-county-hop80-program.html
+considerations/programs/los-angeles-low-income-purchase-assistance-lipa.html
+considerations/programs/los-angeles-moderate-income-purchase-assistance-mipa.html
+considerations/programs/los-angeles-mortgage-credit-certificate.html
+considerations/programs/palmdale-down-payment-assistance-program.html
+considerations/programs/pomona-mortgage-assistance-program-map.html
+considerations/programs/sierra-central-credit-union-home-loan-closing-cost-credit.html
+""".split())
+
+
+def approved_educational_resources(document, route):
+    first, _, rest = route.partition('/')
+    if first in LANGUAGES:
+        route = rest
+    if route not in EDUCATIONAL_RESOURCE_ROUTES:
+        return set()
+    for node in document.nodes:
+        if (node['tag'] == 'article' and node['attrs'].get('class') == 'ss4711-copy'
+                and node['parent'] and node['parent']['tag'] == 'main'):
+            children = node['children']
+            for heading, listing in zip(children, children[1:]):
+                if (heading['tag'] == 'h2' and listing['tag'] == 'ul'
+                        and 'data-educational-resources' in listing['attrs']):
+                    return {heading['start'], listing['start']}
+    return set()
+
+
 def inappropriate_spans(source,route):
     if individual_article(source,route):return []
     document=Document(source);found=[]
-    approved = approved_loan_resources(document, route)
+    approved = approved_loan_resources(document, route) | approved_educational_resources(document, route)
     def text(n):return ' '.join(html.unescape(''.join(n['text'])).split())
     def inside_body(n):return any(a['tag']=='body' for a in ancestors(n)) and not any(a['tag'] in {'script','style','nav','header','footer'} for a in ancestors(n))
     for n in document.nodes:
