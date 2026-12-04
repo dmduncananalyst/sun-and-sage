@@ -1,0 +1,222 @@
+#main.dd-listings {
+  --listing-ink: #293329;
+  --listing-muted: #515b4b;
+  --listing-sage: #46513f;
+  --listing-paper: #f7f4ed;
+  --listing-line: #cdc4b2;
+  color: var(--listing-ink);
+  padding: clamp(2.6rem, 6vw, 6rem) clamp(1.25rem, 5vw, 5rem);
+}
+
+.dd-listings__inner {
+  width: min(100%, 74rem);
+  margin-inline: auto;
+}
+
+#main .dd-listings__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.75rem, 3vw, 2.5rem);
+  max-inline-size: 58rem;
+  margin: 0 auto clamp(2rem, 5vw, 4.5rem);
+  color: var(--listing-muted);
+  text-align: center;
+}
+
+.dd-listings__heading::before,
+.dd-listings__heading::after {
+  content: "";
+  block-size: 1px;
+  background: var(--listing-line);
+}
+
+.dd-listing {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(17rem, 1fr);
+  grid-template-areas: "photo details" "stats action";
+  align-items: center;
+  column-gap: clamp(1.75rem, 5.2vw, 5rem);
+  row-gap: clamp(1.2rem, 2.5vw, 2rem);
+  padding: clamp(1.2rem, 3.3vw, 3rem);
+  border-block: 1px solid #ded6c8;
+  background: #fffdf8;
+}
+
+.dd-listing + .dd-listing {
+  margin-block-start: 4rem;
+  padding-block-start: 4rem;
+  border-block-start: 1px solid var(--listing-line);
+}
+
+.dd-listing__photo {
+  grid-area: photo;
+  padding: clamp(.35rem, .72vw, .65rem);
+  margin: 0;
+  border: 1px solid var(--listing-line);
+  background: #f8f4eb;
+}
+
+.dd-listing__photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.dd-listing__details {
+  grid-area: details;
+  min-inline-size: 0;
+}
+
+#main :is(.dd-listing__address, .dd-listing__price, .dd-listing__stat-value) {
+  font-weight: 400 !important;
+}
+
+#main .dd-listing__address {
+  margin: 0;
+  color: var(--listing-ink);
+  letter-spacing: -.046em !important;
+}
+
+.dd-listing__locality {
+  margin: .9rem 0 0;
+  color: var(--listing-muted);
+  font-size: clamp(.86rem, 1.2vw, 1.02rem);
+  letter-spacing: .08em;
+}
+
+#main .dd-listing__price {
+  margin: clamp(1.3rem, 2.4vw, 2rem) 0 0;
+  color: var(--listing-sage);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.dd-listing__stats {
+  grid-area: stats;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding-block: .8rem .1rem;
+  border-block-start: 1px solid var(--listing-line);
+  text-align: center;
+}
+
+.dd-listing__stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: .48rem;
+  min-inline-size: 0;
+  padding-inline: .3rem;
+}
+
+.dd-listing__stat dt {
+  color: var(--listing-muted);
+  font-size: clamp(.65rem, 1.1vw, .8rem);
+  overflow-wrap: anywhere;
+}
+
+#main .dd-listing__stat-value {
+  margin: 0;
+  line-height: .95;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.dd-listing__zillow {
+  grid-area: action;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: .9rem 1.55rem;
+  min-block-size: 3rem;
+  background: var(--listing-sage);
+  color: #fffefa;
+  font-size: .89rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.dd-listing__zillow:hover {
+  background: var(--listing-ink);
+  color: #fffefa;
+}
+
+.dd-listing__zillow:focus-visible {
+  outline: 2px solid var(--listing-sage);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .dd-listing {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "details" "stats" "action";
+    row-gap: 1.4rem;
+  }
+
+  .dd-listing__details {
+    max-inline-size: 34rem;
+  }
+
+  .dd-listing__zillow {
+    justify-self: center;
+  }
+}
+
+/* Keep these intentional choices above the shared locale reset. */
+@layer dd-listings {
+  #main.dd-listings {
+    background: var(--listing-paper) !important;
+  }
+
+  #main.dd-listings > .sunInlineAction {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+    padding-block: clamp(2rem, 4vw, 3.75rem) clamp(2.4rem, 4vw, 4rem) !important;
+  }
+
+  #main.dd-listings > .sunInlineAction > .sunInlineAction__button {
+    margin-inline: auto !important;
+    align-self: center !important;
+  }
+
+  #main :is(.dd-listings__heading, .dd-listing__address, .dd-listing__price, .dd-listing__stat-value) {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif !important;
+  }
+
+  #main .dd-listings__heading {
+    font-size: clamp(1.65rem, 4.8vw, 4.25rem) !important;
+    font-weight: 400 !important;
+    letter-spacing: -.035em !important;
+    line-height: 1.1 !important;
+    margin-inline: auto !important;
+  }
+
+  #main .dd-listing__address {
+    font-size: clamp(2.15rem, 3.5vw, 3.8rem) !important;
+    line-height: 1.04 !important;
+    text-align: start !important;
+  }
+
+  #main .dd-listing__price {
+    font-size: clamp(1.85rem, 2.9vw, 2.8rem) !important;
+    line-height: 1 !important;
+  }
+
+  #main :is(.dd-listing__locality, .dd-listing__price) {
+    text-align: start !important;
+  }
+
+  #main .dd-listing__stat-value {
+    font-size: clamp(2.3rem, 4.1vw, 3.9rem) !important;
+  }
+
+  @media (max-width: 760px) {
+    #main :is(.dd-listing__address, .dd-listing__locality, .dd-listing__price) {
+      text-align: center !important;
+    }
+
+  }
+}

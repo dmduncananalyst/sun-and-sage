@@ -3,15 +3,25 @@ const header=document.querySelector('#dd-header');if(!header)return;
 const nav=header.querySelector('#dd-navigation'),toggle=header.querySelector('.dd-menu-toggle');if(!nav||!toggle)return;
 nav.querySelectorAll('.dd-group').forEach(group=>{if(group.querySelector(':scope > a')?.getAttribute('href')?.split(/[?#]/)[0].endsWith('sell-a-home.html'))group.querySelectorAll('.dd-panel-content > a').forEach(link=>{if(link.getAttribute('href')?.split(/[?#]/)[0].endsWith('seller-questions.html'))link.remove();});});
 const localeNode = document.getElementById('dommydom-locale');
-if (localeNode && !nav.querySelector('[data-dd-guide]')) {
- const locale = JSON.parse(localeNode.textContent);
+const pageLocale = localeNode ? JSON.parse(localeNode.textContent) : null;
+const locale = pageLocale?.language || document.documentElement.lang || 'en';
+const propertyManagement = nav.querySelector(':scope > a[href$="property-management.html"]');
+if (propertyManagement && !nav.querySelector('[data-dd-listings]')) {
+ const labels = {en:'Listings',es:'Propiedades en venta',fa:'املاک برای فروش',hy:'Վաճառվող գույքեր',ko:'매물',tl:'Mga Listahan',te:'అమ్మకపు గృహాలు',ru:'Объявления',ar:'عقارات للبيع','zh-CN':'房源'};
+ const listings = document.createElement('a');
+ listings.className = 'dd-top';
+ listings.href = propertyManagement.getAttribute('href').replace(/property-management\.html$/, 'listings.html');
+ listings.textContent = labels[locale] || labels.en;
+ listings.dataset.ddListings = '';
+ propertyManagement.before(listings);
+}
+if (!nav.querySelector('[data-dd-guide]')) {
  const blog = nav.querySelector(':scope > a[href$="blog.html"]');
- if (blog && !locale.englishOnly && !/^blog(?:[./-])/.test(locale.path)) {
+ if (blog) {
   const labels = {"en":"Guides","es":"Guías","fa":"راهنماها","hy":"Ուղեցույցներ","ko":"가이드","tl":"Mga Gabay","te":"మార్గదర్శినులు","ru":"Руководства","ar":"الأدلة","zh-CN":"指南"};
   const guide = document.createElement('a');
-  const prefix = locale.language === 'en' ? '' : locale.language + '/';
-  guide.href = new URL(prefix + 'guide.html', new URL(locale.rootPrefix, location.href));
-  guide.textContent = labels[locale.language];
+  guide.href = blog.getAttribute('href').replace(/blog\.html$/, 'guide.html');
+  guide.textContent = labels[locale] || labels.en;
   guide.dataset.ddGuide = '';
   blog.after(guide);
  }
