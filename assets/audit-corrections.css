@@ -191,6 +191,26 @@ main.ss4711-article > [data-investment-options] + .ss4711-copy {
   text-align: center;
 }
 
+/* Keep verified destinations recognizable and usable as native links. */
+@layer verified-educational-links {
+  main :is([data-educational-resources], [data-loan-resources]) a[href] {
+    text-decoration: underline !important;
+    text-underline-offset: .16em;
+    text-decoration-thickness: .08em;
+    pointer-events: auto !important;
+  }
+
+  main [data-loan-application] > a[href] {
+    pointer-events: auto !important;
+  }
+
+  main :is([data-educational-resources], [data-loan-resources], [data-loan-application])
+    a[href]:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
 /* Use the Investments title section's external spacing for the shared title design. */
 html:root body.ss18 main#main#main#main#main#main#main#main#main#main#main:has(> .loanHubHero.v27-title-block) {
   --title-section-gap: clamp(20px, 3vw, 40px);
