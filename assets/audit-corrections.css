@@ -235,3 +235,34 @@ html:root body.ss18 main#main#main#main#main#main#main#main#main#main#main > .lo
     border-block-start: 2px solid #48533e !important;
   }
 }
+
+/* The approved footer accent also applies to the social marks on interior pages. */
+#dd-site-footer .footer-social-links svg {
+  color: #96856a !important;
+}
+
+@media (min-width: 1101px) {
+  html body.ss18 main#main#main#main#main .dd-contact-cards .dd-rental-card {
+    grid-column: 3 / span 2;
+  }
+}
+
+/* Keep the Showings photograph in proportion with its editorial panel. */
+main#main.ss24-services section#showings .ss22-chapter-photo {
+  max-width: min(100%, 660px) !important;
+}
+
+/* Share archive card heights across rows without truncating excerpts. */
+html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.blog-mobile-summaries .loanHubGrid {
+  grid-auto-rows: 1fr !important;
+}
+html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.blog-mobile-summaries .loanHubGrid > .loanHubItem {
+  grid-row: auto !important;
+  grid-template-rows: auto 1fr auto !important;
+  min-width: 0 !important;
+}
+html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.blog-mobile-summaries .loanHubGrid > .loanHubItem > .final-static-answer {
+  grid-row: auto !important;
+  grid-template-rows: auto auto 1fr !important;
+  min-width: 0 !important;
+}

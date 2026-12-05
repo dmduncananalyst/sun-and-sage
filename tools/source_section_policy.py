@@ -224,6 +224,8 @@ considerations/grants/tech-clean-california-incentive-program.html
 considerations/grants/california-woodsmoke-reduction-program.html
 considerations/grants/ladwp-home-energy-improvement-program.html
 considerations/grants/california-low-income-weatherization-program.html
+considerations/grants/arcadia-home-improvement-grant.html
+considerations/grants/lakewood-fix-up-paint-up-grant.html
 considerations/grants/long-beach-home-improvement-roof-grant-program.html
 considerations/grants/pasadena-maintenance-assistance-homeowners-mash.html
 considerations/grants/home-electrification-and-appliance-rebates-hear.html
