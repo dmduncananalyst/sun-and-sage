@@ -277,6 +277,11 @@ html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.
 }
 
 @media (width < 768px) {
+  /* Size mobile rows to their contents so the footer follows each summary. */
+  html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.blog-mobile-summaries .loanHubGrid {
+    grid-auto-rows: auto !important;
+  }
+
   html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.blog-mobile-summaries .loanHubItem .final-static-answer-copy {
     align-content: start;
     min-block-size: 0 !important;
