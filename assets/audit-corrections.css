@@ -267,6 +267,19 @@ html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.
   min-width: 0 !important;
 }
 
+/* Split the remaining archive preview space evenly above and below the text. */
+html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.blog-mobile-summaries .loanHubItem .final-static-answer-copy {
+  align-content: center;
+}
+
+@media (width < 768px) {
+  html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.blog-mobile-summaries .loanHubItem .final-static-answer-copy {
+    align-content: start;
+    min-block-size: 0 !important;
+    padding-block: 10px !important;
+  }
+}
+
 /* Separate overlapping mobile photo captions while retaining the original frame. */
 @media (width < 768px) {
   html:root body.ss18 main#main#main .ss22-service-hero:has(> .ss22-hero-photo + .ss22-hero-caption) {
