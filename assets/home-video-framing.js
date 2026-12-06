@@ -1,0 +1,32 @@
+(() => {
+  const video = document.getElementById('home-introduction-video');
+  const tabletAndLaptop = matchMedia('(768px <= width <= 1280px)');
+  let frame;
+
+  function positionVideo(time) {
+    // Keep the entry centered, then favor the floor and furnishings as the view opens.
+    const progress = Math.min(1, Math.max(0, (time - 1.25) / 2.5));
+    const eased = progress * progress * (3 - 2 * progress);
+    const interior = Math.min(1, Math.max(0, (time - 4) / 2.5));
+    const headroom = 0.11 + 0.14 * interior * interior * (3 - 2 * interior);
+    // Cap the top crop in source-frame coordinates, even on short viewports.
+    const croppedHeight = 1 - video.clientHeight * video.videoWidth / (video.clientWidth * video.videoHeight);
+    const vertical = croppedHeight > 0 ? Math.min(50 + 50 * eased, 100 * headroom / croppedHeight) : 50;
+    video.style.setProperty('object-position', `${50 + 5 * eased}% ${vertical}%`, 'important');
+  }
+
+  function update() {
+    positionVideo(video.currentTime);
+    if (!video.paused) frame = requestAnimationFrame(update);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (tabletAndLaptop.matches) update();
+    else video.style.removeProperty('object-position');
+  }
+
+  tabletAndLaptop.addEventListener('change', sync);
+  for (const event of ['playing', 'pause', 'seeked']) video.addEventListener(event, sync);
+  sync();
+})();

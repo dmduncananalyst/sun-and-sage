@@ -1,0 +1,211 @@
+/* Reuse the approved listings palette. */
+.dd-property {
+  --estate-dark: var(--listing-sage);
+  --estate-cream: var(--listing-paper);
+  --estate-rule: var(--listing-line);
+  --estate-accent: #96856a; /* Matches the footer social icons. */
+  width: min(100%, 83rem);
+  margin-inline: auto;
+}
+
+.dd-property__bottom {
+  display: flex;
+  justify-content: center;
+  margin-block-start: clamp(1rem, 2vw, 1.65rem);
+}
+
+#main .dd-property__zillow-reference {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .55rem 1.2rem;
+  border: 1px solid var(--estate-rule);
+  background: var(--listing-paper);
+  color: var(--estate-accent) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+#main .dd-property__zillow-reference:hover,
+#main .dd-property__zillow-reference:focus-visible {
+  background: #fffefa;
+  outline: 2px solid var(--estate-rule);
+  outline-offset: 3px;
+}
+
+#main.dd-listings:has(.dd-property__bottom) > .sunInlineAction {
+  margin-block: clamp(1.5rem, 3vw, 2.5rem) 0 !important;
+}
+
+.dd-property__story {
+  max-width: 69rem;
+  margin: clamp(2.7rem, 6.5vw, 6rem) auto;
+}
+
+.dd-property__intro {
+  max-width: 48rem;
+  margin: 0 auto clamp(2rem, 4vw, 3.5rem);
+  padding-inline: clamp(0rem, 2vw, 1.4rem);
+}
+
+.dd-property__intro h2 { text-align: center !important; }
+.dd-property__intro::before {
+  content: "";
+  display: block;
+  width: 3.75rem;
+  height: 1px;
+  background: #cdc4b2;
+  margin: 0 auto 1.4rem;
+}
+
+.dd-property__heading {
+  color: var(--estate-accent) !important;
+  font: italic 700 clamp(1.8rem, 3.3vw, 3.2rem)/1.1 Georgia, serif !important;
+  letter-spacing: -.035em !important;
+  text-align: center !important;
+  margin: 0 0 .8em !important;
+}
+
+.dd-property__copy p {
+  color: inherit !important;
+  font-size: clamp(1rem, .94rem + .3vw, 1.125rem) !important;
+  line-height: 1.72 !important;
+  text-align: start !important;
+  margin: 0 !important;
+}
+
+.dd-property__copy p + p { margin-top: .95em !important; }
+
+.dd-property__rooms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "living bed" "out bed";
+  gap: clamp(.85rem, 2vw, 1.4rem);
+}
+
+.dd-property__room {
+  padding: clamp(1.15rem, 2.6vw, 2.4rem);
+  border: 1px solid var(--estate-rule);
+  border-block-start: 2px solid var(--listing-sage);
+  color: #fffefa;
+  background: var(--estate-dark);
+}
+.dd-property__room--living { grid-area: living; }
+.dd-property__room--bed { grid-area: bed; }
+.dd-property__room--out { grid-area: out; }
+.dd-property__room .dd-property__heading {
+  margin-bottom: .8em !important;
+  padding: .4em .55em;
+  background: var(--estate-cream);
+}
+.dd-property__room .dd-property__copy p { line-height: 1.6 !important; }
+
+.dd-property__neighborhood {
+  color: #fffefa;
+  background: var(--estate-dark);
+  padding: clamp(1.2rem, 3.5vw, 3.3rem);
+}
+
+.dd-property__places {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(.9rem, 2.5vw, 2rem);
+  max-width: 61rem;
+  margin: clamp(1rem, 2.6vw, 2rem) auto 0;
+}
+
+.dd-property__neighborhood-lede {
+  padding: clamp(1rem, 2.3vw, 1.9rem);
+  background: var(--estate-cream);
+  color: var(--listing-ink);
+}
+
+.dd-property__neighborhood-lede .dd-property__heading {
+  margin-bottom: .4em !important;
+}
+
+.dd-property__neighborhood-lede .dd-property__copy {
+  max-width: 78ch;
+  margin-inline: auto;
+}
+.dd-property__neighborhood-lede .dd-property__copy p { text-align: center !important; }
+
+.dd-property__nearby {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid #cdc4b2;
+  margin: clamp(1rem, 2.6vw, 2rem) 0 0;
+}
+.dd-property__nearby > div {
+  padding: clamp(1rem, 2vw, 2rem);
+}
+.dd-property__nearby > div + div {
+  border-inline-start: 1px solid #cdc4b2;
+}
+.dd-property .dd-property__nearby dt { color: #f7f4ed; font-weight: 700 !important; text-align: center !important; }
+.dd-property .dd-property__nearby dd,
+.dd-property .dd-property__nearby dd a { font-weight: 400 !important; }
+.dd-property__nearby dd { margin: .65rem 0 0; line-height: 1.5; text-align: center; }
+.dd-property__nearby a, .dd-property__map a { color: inherit !important; text-underline-offset: .2em; }
+.dd-property__nearby a:hover { color: #f7f4ed !important; }
+.dd-property__map figcaption a { text-decoration: underline; }
+
+.dd-property__map { position: relative; margin: 0 !important; justify-self: end; width: min(100%, 36rem); }
+.dd-property__map img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}
+.dd-property__map figcaption {
+  position: absolute;
+  inset: auto .3rem .3rem auto;
+  margin: 0;
+  padding: .12rem .35rem;
+  background: #fffdf8;
+  color: var(--listing-ink);
+  text-align: right;
+  line-height: 1.25;
+}
+.dd-property__map small {
+  display: block;
+  color: inherit;
+  font-size: .6875rem;
+}
+.dd-property__map small span + span { margin-inline-start: .25em; }
+
+@media (max-width: 880px) {
+  .dd-property__rooms { grid-template-columns: minmax(0, 1fr); grid-template-areas: "living" "bed" "out"; }
+}
+@media (max-width: 480px) {
+  .dd-property__map small span { display: block; }
+}
+
+@media (max-width: 740px) {
+  .dd-property__places,
+  .dd-property__nearby { grid-template-columns: minmax(0, 1fr); }
+  .dd-property__nearby > div + div {
+    border-inline-start: 0;
+    border-block-start: 1px solid #cdc4b2;
+  }
+  .dd-property__map { justify-self: center; width: 100%; min-width: 0; }
+  .dd-property__map figcaption {
+    position: static;
+    padding: .4rem 0 0 !important;
+    background: transparent;
+    color: inherit;
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+}
+.dd-property__scene {
+  width: min(100%, 22rem);
+  margin: 0 auto !important;
+}
+.dd-property__scene img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
