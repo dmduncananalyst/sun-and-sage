@@ -1,3 +1,37 @@
 /* Match navigation-v22.js before its first desktop/tablet fit. */
 @media(min-width:600px){html body #dd-header #dd-navigation{gap:12px!important}html body #dd-header #dd-navigation>a,html body #dd-header #dd-navigation>.dd-group>a{letter-spacing:0!important;padding-left:0!important;padding-right:0!important}}
 @media(min-width:1200px){html body #dd-header #dd-navigation{gap:24px!important}}
+
+/* Match the fitted inline menu before deferred navigation initializes. */
+@media (600px <= width < 1200px) {
+  html:root body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation {
+    gap: 12px !important;
+  }
+
+  html:root body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation > a,
+  html:root body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation > .dd-group > a {
+    padding-inline: 0 !important;
+  }
+}
+
+@media (600px <= width < 1200px) {
+  html:root body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation {
+    container-type: inline-size;
+    --dd-menu-scale: .0199;
+  }
+
+  html:root:lang(es) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0139; }
+  html:root:lang(fa) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0268; }
+  html:root:lang(hy) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0129; }
+  html:root:lang(zh) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0341; }
+  html:root:lang(ko) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0223; }
+  html:root:lang(tl) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0126; }
+  html:root:lang(te) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0149; }
+  html:root:lang(ru) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0148; }
+  html:root:lang(ar) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0306; }
+
+  html:root body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation > a,
+  html:root body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation > .dd-group > a {
+    font-size: min(14px, calc((100cqi - 134px) * var(--dd-menu-scale))) !important;
+  }
+}

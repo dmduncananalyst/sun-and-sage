@@ -32,3 +32,28 @@
  #dd-header.is-compact .dd-language-selector select{font-size:14px}
  #dd-header.is-compact .dd-header-tools .dd-feature-trigger svg,#dd-header.is-compact .dd-language-selector svg{width:14px;height:14px}
 }
+
+/* The language name follows the existing Home and Search text metrics. */
+@media (width < 768px) {
+  html:root body #dd-header .dd-language-selector select {
+    font: 500 13px/1.4 Arial, Helvetica, sans-serif !important;
+  }
+}
+@media (360px < width < 600px) {
+  html:root body #dd-header.is-compact .dd-language-selector select {
+    font-size: clamp(14px, 4.1vw, 16px) !important;
+  }
+}
+@media (300px < width <= 360px) {
+  html:root body #dd-header.is-compact .dd-language-selector select {
+    font-size: 14px !important;
+  }
+}
+
+@media (600px <= width < 768px) {
+  html:root body #dd-header .dd-language-selector select {
+    appearance: none;
+    padding-inline-end: 18px;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%2348533e' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 2px center;
+  }
+}

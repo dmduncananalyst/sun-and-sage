@@ -266,3 +266,47 @@ html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.
   grid-template-rows: auto auto 1fr !important;
   min-width: 0 !important;
 }
+
+/* Separate overlapping mobile photo captions while retaining the original frame. */
+@media (width < 768px) {
+  html:root body.ss18 main#main#main .ss22-service-hero:has(> .ss22-hero-photo + .ss22-hero-caption) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+  }
+
+  html:root body.ss18 main#main#main .ss22-service-hero > .ss22-hero-photo,
+  html:root body.ss18 main#main#main .ss22-service-hero > .ss22-hero-caption {
+    grid-area: auto !important;
+  }
+
+  html:root body.ss18 main#main#main :is(.ss22-service-hero > .ss22-hero-photo, .ss24-consultation-photo),
+  html:root body.ss18 main#main#main :is(.ss22-service-hero > .ss22-hero-photo, .ss24-consultation-photo) img {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  html:root body.ss18 main#main#main :is(.ss22-service-hero > .ss22-hero-photo, .ss24-consultation-photo) img {
+    display: block !important;
+    width: 100% !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+  }
+
+  html:root body.ss18 main#main#main .ss22-hero-photo + .ss22-hero-caption,
+  html:root body.ss18 main#main#main .ss24-consultation-photo + .ss24-consultation-caption {
+    margin: 1.25rem auto 0 !important;
+    --dd-caption-sage: var(--ss22-mist, #e8e9e1);
+    background: var(--dd-caption-sage) !important;
+    box-shadow: inset 0 0 0 4px var(--dd-caption-sage), inset 0 0 0 5px #cdd1c3;
+  }
+
+  html:root body.ss18 main#main#main :is(.ss22-hero-caption, .ss24-consultation-caption) > :is(h1, p) {
+    margin-block: 0 !important;
+    text-align: center !important;
+  }
+  html:root body.ss18 main#main#main .ss22-hero-caption > h1 + p {
+    margin-block-start: .85rem !important;
+  }
+}
