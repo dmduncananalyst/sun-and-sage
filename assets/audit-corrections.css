@@ -272,11 +272,23 @@ html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.
   align-content: center;
 }
 
+.blog-mobile-summaries .blog-summary-compact {
+  display: none;
+}
+
 @media (width < 768px) {
   html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.blog-mobile-summaries .loanHubItem .final-static-answer-copy {
     align-content: start;
     min-block-size: 0 !important;
-    padding-block: 10px !important;
+    padding: 8px 12px !important;
+  }
+
+  .blog-mobile-summaries .blog-summary-full {
+    display: none;
+  }
+
+  .blog-mobile-summaries .blog-summary-compact {
+    display: inline;
   }
 }
 
