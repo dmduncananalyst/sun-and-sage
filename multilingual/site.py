@@ -99,6 +99,9 @@ def pages(root=ROOT):
         for path in (root/folder).glob('*.html'):
             if not re.search(r'<meta[^>]+http-equiv=["\']refresh', path.read_text(encoding='utf-8'), re.I):
                 found.add(path.relative_to(root).as_posix())
+    if (root / '_blog-source' / 'categories.json').is_file():
+        # These routes already have approved, generated locale-specific HTML.
+        found = {path for path in found if path != 'blog.html' and not path.startswith('blog-category-')}
     return sorted(found)
 
 def dynamic_strings(root=ROOT):
@@ -286,12 +289,27 @@ def build(root=ROOT, output=None):
                 shutil.copy2(alias,dest)
     for name in ['CNAME','favicon.svg','robots.txt','llms.txt']:
         if (root/name).exists(): shutil.copy2(root/name,output/name)
+    saved_blog = {}
+    if (root / '_blog-source' / 'categories.json').is_file():
+        manifest = json.loads((root / 'tools/production-pages.json').read_text(encoding='utf-8'))
+        blog_routes = {'en': manifest['english'], **manifest['locales']}
+        for code, routes in blog_routes.items():
+            saved_blog[code] = [
+                path for path in routes if path == 'blog.html' or path.startswith('blog-category-')
+            ]
+    link_targets = [*listing, 'blog.html'] if saved_blog else listing
     for lang in CONFIG['languages']:
         urls=[]
+        for path in saved_blog.get(lang, []):
+            relative = Path(path) if lang == 'en' else Path(lang) / path
+            destination = output / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(root / relative, destination)
+            urls.append(CONFIG['origin'] + local_url(path, lang))
         for path in listing:
             destination=output/(lang if lang!='en' else '')/path
             destination.parent.mkdir(parents=True,exist_ok=True)
-            destination.write_text(render(sources[path],path,lang,cache,listing),encoding='utf-8')
+            destination.write_text(render(sources[path],path,lang,cache,link_targets),encoding='utf-8')
             urls.append(CONFIG['origin']+local_url(path,lang))
         sitemap=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
         for url in urls: ET.SubElement(ET.SubElement(sitemap,'url'),'loc').text=url

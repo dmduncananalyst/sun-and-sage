@@ -28,7 +28,7 @@
   if(toolbar&&!toolbar.contains(select)){const search=toolbar.querySelector('.dd-search');if(search)search.insertAdjacentElement('afterend',select.parentElement);else toolbar.append(select.parentElement)}
   function destination(code){
     const root=new URL(cfg.rootPrefix||('../'.repeat(cfg.path.split('/').length-1+(cfg.language==='en'?0:1))||'./'),location.href);
-    const page=cfg.englishOnly&&code!=='en'?'index.html':cfg.path;
+    const page=cfg.englishOnly&&code!=='en'?'index.html':(cfg.alternatePaths?.[code]||cfg.path);
     const directoryPage=page==='index.html'||(page.startsWith('considerations/loan/')&&page.endsWith('/index.html'));
     const path=(code==='en'?'':code+'/')+(directoryPage&&location.protocol!=='file:'?page.slice(0,-'index.html'.length):page);
     return new URL(path||'./',root).href+location.search+location.hash;
