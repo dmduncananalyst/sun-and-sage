@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  for (const prefix of ['', 'zillow-']) {
+  for (const prefix of ['', 'zillow-', 'property-taxes-']) {
     const dialog = document.getElementById(prefix + 'guide-request');
     const openButton = document.getElementById(prefix + 'guide-open');
     const form = dialog.querySelector('.hs-form-frame');
@@ -12,6 +12,7 @@
 
     window.addEventListener('hs-form-event:on-submission:success', event => {
       if (event.detail?.formId !== form.dataset.formId) return;
+      form.hidden = true;
       confirmation.hidden = false;
     });
   }
