@@ -4,7 +4,7 @@
   color: #343c32;
   text-align: center;
 }
-.guide-page h1, .guide-page h2, :is(#guide-request, #zillow-guide-request, #property-taxes-guide-request) h2 {
+.guide-page h1, .guide-page h2, :is(#guide-request, #zillow-guide-request, #property-taxes-guide-request, #closing-dates-guide-request) h2 {
   margin: 0 0 .85rem;
   color: #343c32;
 }
@@ -29,7 +29,7 @@
 .guide-card small { display: block; margin-block-start: .625rem; }
 .guide-card .guide-email-folders { margin-block-start: .375rem; }
 .guide-email-folders strong { font-weight: 700; }
-html body #main.guide-page :is(#guide-open, #zillow-guide-open, #property-taxes-guide-open) {
+html body #main.guide-page :is(#guide-open, #zillow-guide-open, #property-taxes-guide-open, #closing-dates-guide-open) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -43,12 +43,12 @@ html body #main.guide-page :is(#guide-open, #zillow-guide-open, #property-taxes-
   font-weight: 600;
   cursor: pointer;
 }
-html body #main.guide-page :is(#guide-open, #zillow-guide-open, #property-taxes-guide-open):hover { background: #343c32 !important; }
-html body #main.guide-page :is(#guide-open, #zillow-guide-open, #property-taxes-guide-open):focus-visible {
+html body #main.guide-page :is(#guide-open, #zillow-guide-open, #property-taxes-guide-open, #closing-dates-guide-open):hover { background: #343c32 !important; }
+html body #main.guide-page :is(#guide-open, #zillow-guide-open, #property-taxes-guide-open, #closing-dates-guide-open):focus-visible {
   outline: 3px solid #48533e !important;
   outline-offset: 3px;
 }
-:is(#guide-request, #zillow-guide-request, #property-taxes-guide-request) {
+:is(#guide-request, #zillow-guide-request, #property-taxes-guide-request, #closing-dates-guide-request) {
   position: fixed;
   inset: 0;
   width: min(36rem, calc(100% - 2rem));
@@ -62,11 +62,11 @@ html body #main.guide-page :is(#guide-open, #zillow-guide-open, #property-taxes-
   background: #faf7ef;
   color: #343c32;
 }
-:is(#guide-request, #zillow-guide-request, #property-taxes-guide-request)::backdrop { background: rgb(36 45 34 / 65%); }
-:is(#guide-request, #zillow-guide-request, #property-taxes-guide-request) .hs-form-frame[hidden] { display: none !important; }
+:is(#guide-request, #zillow-guide-request, #property-taxes-guide-request, #closing-dates-guide-request)::backdrop { background: rgb(36 45 34 / 65%); }
+:is(#guide-request, #zillow-guide-request, #property-taxes-guide-request, #closing-dates-guide-request) .guide-form-viewport[hidden] { display: none !important; }
 /* Trim the empty edges of the hosted forms while retaining their auto-sized iframe. */
 #guide-request { --guide-form-trim-top: 32px; }
-:is(#zillow-guide-request, #property-taxes-guide-request) { --guide-form-trim-top: 136px; }
+:is(#zillow-guide-request, #property-taxes-guide-request, #closing-dates-guide-request) { --guide-form-trim-top: 136px; }
 .guide-form-viewport {
   display: flow-root;
   overflow: clip;
@@ -75,9 +75,9 @@ html body #main.guide-page :is(#guide-open, #zillow-guide-open, #property-taxes-
   margin-block: calc(-1 * var(--guide-form-trim-top)) -36px;
 }
 .guide-dialog-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
-:is(#guide-request, #zillow-guide-request, #property-taxes-guide-request) .guide-close { min-width: 44px; min-height: 44px; padding: 0; flex: none; }
-:is(#guide-request, #zillow-guide-request, #property-taxes-guide-request) p { margin-block: 0 .75rem; }
-:is(#guide-request, #zillow-guide-request, #property-taxes-guide-request) :is(#guide-confirmation, #zillow-guide-confirmation, #property-taxes-guide-confirmation) { margin-block-end: 0; padding: .75rem; background: #e4e9dc; border-inline-start: 3px solid #48533e; }
+:is(#guide-request, #zillow-guide-request, #property-taxes-guide-request, #closing-dates-guide-request) .guide-close { min-width: 44px; min-height: 44px; padding: 0; flex: none; }
+:is(#guide-request, #zillow-guide-request, #property-taxes-guide-request, #closing-dates-guide-request) p { margin-block: 0 .75rem; }
+:is(#guide-request, #zillow-guide-request, #property-taxes-guide-request, #closing-dates-guide-request) :is(#guide-confirmation, #zillow-guide-confirmation, #property-taxes-guide-confirmation, #closing-dates-guide-confirmation) { margin-block-end: 0; padding: .75rem; background: #e4e9dc; border-inline-start: 3px solid #48533e; }
 
 html:root body.ss18:has(main.guide-page) footer#dd-site-footer#dd-site-footer {
   margin-block-start: clamp(1.5rem, 4vw, 3rem) !important;
@@ -95,4 +95,25 @@ html:root body.ss18:has(main.guide-page) footer#dd-site-footer#dd-site-footer {
 }
 @media (min-width: 821px) {
   .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 821px) {
+  .guide-grid > :is([aria-labelledby="property-taxes-guide-title"], [aria-labelledby="closing-dates-guide-title"]) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  html body #main.guide-page :is(#property-taxes-guide-open, #closing-dates-guide-open) {
+    align-self: center;
+    margin-block-start: auto;
+  }
+
+  /* Keep the new guide physically to the right while preserving RTL text. */
+  .guide-grid:dir(rtl) > [aria-labelledby="property-taxes-guide-title"] {
+    grid-area: 2 / 2;
+  }
+
+  .guide-grid:dir(rtl) > [aria-labelledby="closing-dates-guide-title"] {
+    grid-area: 2 / 1;
+  }
 }
