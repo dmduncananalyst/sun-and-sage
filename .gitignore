@@ -499,3 +499,5 @@ debug.log
 
 # Durable local Google provider receipts; never part of the public site.
 /.translation-build-cache/
+/tools/local-corrections-20261027.txt
+/tools/local-corrections-20261027.csv

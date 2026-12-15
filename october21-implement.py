@@ -4,7 +4,7 @@ import re,json,html
 
 root=Path(__file__).resolve().parent
 out=root/'october21-review';out.mkdir(exist_ok=True)
-reader=PdfReader(r'C:\Users\Owner\OneDrive\Desktop\DommyDom_October_21_Revised_Blogs_With_Photo_Assignments.pdf')
+reader=PdfReader(str(Path.home() / 'OneDrive/Desktop/DommyDom_October_21_Revised_Blogs_With_Photo_Assignments.pdf'))
 (out/'pdf-extracted.txt').write_text('\n\n'.join(p.extract_text() for p in reader.pages),encoding='utf-8')
 configs=[('mission-hills',1,4,'buy-mission-hills.html','Mission Hills'),('panorama-city',4,7,'valley-guide-north.html','North Valley'),('sun-valley',7,10,'buy-sun-valley.html','Sun Valley')]
 template=(root/'blog-living-in-sylmar.html').read_text(encoding='utf-8')

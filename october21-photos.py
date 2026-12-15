@@ -10,7 +10,7 @@ assignments=[
 ('Theodore Payne Foundation Garden Entrance.png','Theodore Payne Foundation entrance in Sun Valley surrounded by native flowers and mountain views')]
 archive=(root/'blog.html').read_text(encoding='utf-8')
 for r,(name,alt) in zip(records,assignments):
-    source=Path(r'C:\Users\Owner\OneDrive\Desktop')/name
+    source=(Path.home() / 'OneDrive/Desktop')/name
     dest=root/'assets/blogs'/name
     shutil.copyfile(source,dest)
     assert hashlib.sha256(source.read_bytes()).digest()==hashlib.sha256(dest.read_bytes()).digest()

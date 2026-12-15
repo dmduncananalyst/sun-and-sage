@@ -1,5 +1,6 @@
 """Review the real checkout, including Explorer file URLs; never send form data."""
 from functools import partial
+from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 import html,json,re,threading,zipfile,hashlib
 from urllib.parse import urljoin,urlsplit,unquote
@@ -61,7 +62,7 @@ def main():
                 context.close()
             browser.close()
     finally:server.shutdown()
-    with zipfile.ZipFile('C:/Users/Owner/Downloads/dommydom_six_blog_photos.zip') as archive:
+    with zipfile.ZipFile(str(Path.home() / 'Downloads/dommydom_six_blog_photos.zip')) as archive:
         hashes={a['image']:hashlib.sha256((ROOT/a['image']).read_bytes()).hexdigest()==hashlib.sha256(archive.read(next(n for n in archive.namelist() if n.endswith('/'+a['image'].split('/')[-1]) or n==a['image'].split('/')[-1]))).hexdigest() for a in manifest['articles']}
     report={'local_only':True,'checks':results,'missing_internal_files':missing,'original_photo_bytes_preserved':hashes,'paid_api_attempts':paid,'javascript_errors':sorted(set(errors))}
     (ROOT/'multilingual/october-audit-review.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

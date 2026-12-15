@@ -7,8 +7,8 @@ from pypdf import PdfReader
 from multilingual.site import ROOT,strip_integration
 from scripts.implement_october_audit import meta
 
-PDF=Path('C:/Users/Owner/Downloads/DommyDom_REVISED_WITH_REFERENCES.pdf')
-PHOTO=Path('C:/Users/Owner/OneDrive/Desktop/Luxury Living Room at Sunset.png')
+PDF=(Path.home() / 'Downloads/DommyDom_REVISED_WITH_REFERENCES.pdf')
+PHOTO=(Path.home() / 'OneDrive/Desktop/Luxury Living Room at Sunset.png')
 PATH='blog-midterm-rentals-los-angeles.html'
 IMAGE='assets/blogs/dommydom_midterm_rentals.png'
 TITLE='Midterm Rentals in Los Angeles: What Owners and Renters Should Know'
@@ -85,7 +85,7 @@ def main():
     sitemap=ROOT/'sitemap-en.xml';tree=ET.parse(sitemap);ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
     if canonical not in {n.text for n in tree.iter(ns+'loc')}:ET.SubElement(ET.SubElement(tree.getroot(),ns+'url'),ns+'loc').text=canonical
     ET.register_namespace('','http://www.sitemaps.org/schemas/sitemap/0.9');tree.write(sitemap,encoding='utf-8',xml_declaration=True)
-    manifest={'source_pdf':str(PDF),'pdf_pages_read':4,'title':TITLE,'path':PATH,'image':IMAGE,'image_source':str(PHOTO),'image_sha256':hashlib.sha256(raw).hexdigest(),'image_width':width,'image_height':height,'description':description,'blocks':blocks,'headings':HEADINGS,'references':references,'illustration_disclosure':caption,'local_only':True,'published':False}
+    manifest={'source_pdf':'~/'+PDF.relative_to(Path.home()).as_posix(),'pdf_pages_read':4,'title':TITLE,'path':PATH,'image':IMAGE,'image_source':'~/'+PHOTO.relative_to(Path.home()).as_posix(),'image_sha256':hashlib.sha256(raw).hexdigest(),'image_width':width,'image_height':height,'description':description,'blocks':blocks,'headings':HEADINGS,'references':references,'illustration_disclosure':caption,'local_only':True,'published':False}
     (ROOT/'multilingual/midterm-editorial-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'created_article':PATH,'headings':len(HEADINGS),'paragraphs':sum(b not in HEADINGS for b in blocks),'references':len(references),'exact_original_png_preserved':True,'image_dimensions':[width,height]},indent=2))
 

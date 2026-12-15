@@ -9,8 +9,8 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from multilingual.site import ROOT,pages,strip_integration
 
-SOURCE=Path('C:/Users/Owner/Downloads/dommydom_six_blogs_with_photo_filenames.md')
-ORIGINAL=Path('C:/Users/Owner/Downloads/dommydom_revised_blogs.md')
+SOURCE=(Path.home() / 'Downloads/dommydom_six_blogs_with_photo_filenames.md')
+ORIGINAL=(Path.home() / 'Downloads/dommydom_revised_blogs.md')
 SPECS=[
  ('living-in-porter-ranch','dommydom_porter_ranch.jpg','The Vineyards entrance, palm trees, shops and foothills in Porter Ranch',['buy-porter-ranch.html','blog-porter-ranch-housing-market.html']),
  ('living-in-valley-village','dommydom_valley_village.jpg','Valley Village Park sign beside a tree-lined lawn and neighborhood sidewalk',['buy-valley-village.html','blog-studio-city-or-valley-village-which-one-should-i-choose.html']),
@@ -144,7 +144,7 @@ def main():
         if url not in urls:
             node=ET.SubElement(tree.getroot(),'{'+ns+'}url');ET.SubElement(node,'{'+ns+'}loc').text=url;ET.SubElement(node,'{'+ns+'}lastmod').text='2026-10-20'
     tree.write(sitemap,encoding='utf-8',xml_declaration=True)
-    report={'markdown_source':str(SOURCE),'original_revised_content_verified':True,'articles':articles,'duplicate_existing_articles_overwritten':0,'marketing_empty_alt_fixed':alt_count,'search_city_fields_made_required':form_count,'local_only':True,'published':False}
+    report={'markdown_source':'~/'+SOURCE.relative_to(Path.home()).as_posix(),'original_revised_content_verified':True,'articles':articles,'duplicate_existing_articles_overwritten':0,'marketing_empty_alt_fixed':alt_count,'search_city_fields_made_required':form_count,'local_only':True,'published':False}
     (ROOT/'multilingual/october-editorial-manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'articles_ready':len(articles),'alt_fixed':alt_count,'search_forms_required':form_count,'existing_blogs_overwritten':0}))
 

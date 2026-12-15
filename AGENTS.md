@@ -103,3 +103,31 @@ Apply this standard to every photograph on every blog and service page. Research
 Where applicable, give charts a descriptive title, readable category labels, accurate values, labeled axes and units, a reporting period, and a legend explaining the colors. Check that totals reconcile, percentages use the correct denominator, and graphics encode the actual values. Use professional typography and layout. Omit decorative graphs, unlabeled charts, arbitrary lines, and placeholder dashboard components. Create a separate verified sample dashboard when needed and integrate it into the scene.
 
 Position screens and documents toward the people using them. Inspect every generated photograph at full resolution before integrating it. Reject and correct any visible interface, chart, or document with unrealistic content, incorrect figures, or misleading presentation. All existing photography standards also apply.
+
+## Permanent layout spacing and publication checks
+
+Leave at least 30 CSS px of clear space between major content sections unless
+an existing approved design intentionally joins them. Space headings,
+subheadings, paragraphs, images, icons, navigation links, cards, and buttons
+comfortably. Keep card and row gaps consistent. Give cards, forms, and dialogs
+balanced interior padding. Keep the final content element and standalone buttons
+clear of the next section and footer. Do not let unrelated elements touch.
+Use readable type and natural content heights without oversizing containers
+or creating unnecessary empty areas.
+
+On every applicable blog page, measure exactly 30 CSS px of rendered clear
+space from the last article card row to numbered pagination, from pagination
+to the next existing button or section, or from the last article card row
+directly to that button or section when there is no pagination. Measure the
+gap from the bottom of the last category card to the next section and from
+the bottom of any existing standalone contact button to the start of the
+footer. When a full-width section follows, measure to its visible top edge.
+Maintain balanced spacing on main Blog, category, pagination, and article
+pages whenever new articles or routes are published.
+
+Before requesting approval, visually inspect the rendered result and measure
+element edges at phone, tablet, smaller laptop, desktop, and large-monitor
+widths in all applicable languages. Check how margins, padding, container
+dimensions, and breakpoints interact. Verify the intended spacing and
+readability in screenshots and in the browser, and correct discrepancies
+before presenting the work.

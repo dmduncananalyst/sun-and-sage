@@ -20,7 +20,7 @@ def main():
     assert all(v not in main for v in ['Developer instructions','Developer placement:','SEO meta description:','Exact photo filename:'])
     assert not re.search(r'<h[1-6][^>]*>[^<]*(?:FAQ|Next steps)',main,re.I)
     assert hashlib.sha256((ROOT/data['image']).read_bytes()).hexdigest()==data['image_sha256']
-    assert (ROOT/data['image']).read_bytes()==Path(data['image_source']).read_bytes()
+    assert (ROOT/data['image']).read_bytes()==Path(data['image_source']).expanduser().read_bytes()
     for language in CONFIG['languages']:
         prefix='' if language=='en' else language+'/'
         source=(ROOT/prefix/data['path']).read_text(encoding='utf-8')
