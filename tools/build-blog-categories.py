@@ -265,8 +265,10 @@ def sync_inventory(destinations):
             raise ValueError(f'Review obsolete category URLs for {lang} before rebuilding: {sorted(stale)}')
         original[:] = [name for name in original if not name.startswith('blog-category-')] + entries
         sitemap = ROOT / f'sitemap-{lang}.xml'
-        baseline = re.sub(r'<url><loc>https://dommydom\.com/(?:[^/]+/)?blog-category-[^<]+</loc></url>', '', sitemap.read_text(encoding='utf-8'))
-        additions = ''.join(f'<url><loc>{ORIGIN}{route(lang, name)}</loc></url>' for name in entries)
+        previous = sitemap.read_text(encoding="utf-8")
+        dates = dict(re.findall(r'<loc>([^<]+)</loc>\s*(<lastmod>[^<]+</lastmod>)', previous))
+        baseline = re.sub(r'<url><loc>https://dommydom\.com/(?:[^/]+/)?blog-category-[^<]+</loc>(?:\s*<lastmod>[^<]+</lastmod>)?</url>', '', previous)
+        additions = ''.join(f'<url><loc>{ORIGIN}{route(lang, name)}</loc>{dates.get(ORIGIN + route(lang, name), "")}</url>' for name in entries)
         save(sitemap, baseline.replace('</urlset>', additions + '</urlset>', 1))
     save(manifest_path, json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
 

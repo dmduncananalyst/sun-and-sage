@@ -193,3 +193,10 @@ main#main:has(> .blog-category-mobile-pages) :is(.blog-category-pagination, arti
     margin-block: 17px 16px;
   }
 }
+
+@layer blog-category-type {
+  main#main .loanHubGrid:has(a:is([href="redfin-vs-zillow.html"], [href="california-real-estate-agent-commissions.html"], [href="accessing-home-equity-without-refinancing.html"])) {
+    grid-auto-rows: 1fr !important;
+    align-items: stretch !important;
+  }
+}
