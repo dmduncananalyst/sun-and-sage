@@ -3,8 +3,6 @@
   const video = document.getElementById('home-introduction-video');
   const hero = video?.closest('.videoHero');
   if (!hero) return;
-  let opening = false;
-  let finished = false;
   let started = false;
   let playPending = false;
   let needsGesture = false;
@@ -29,7 +27,7 @@
   video.muted = true;
   video.loop = true;
   video.playsInline = true;
-  // A single controller-owned start coordinates the doors with actual playback.
+  // Start the source already selected by the browser without resetting its poster.
   video.autoplay = false;
   const playButton = document.createElement('button');
   playButton.type = 'button';
@@ -39,24 +37,11 @@
   playButton.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;padding:14px 22px;border:1px solid #fff;background:#41372b;color:#fff;font:16px Arial,sans-serif;cursor:pointer;';
   hero.append(playButton);
 
-  function finish() {
-    if (finished) return;
-    finished = true;
-    hero.classList.add('ss23-doors-finished');
-  }
-  function reveal() {
-    if (opening) return;
-    opening = true;
-    hero.classList.add('ss23-opening');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
-    else setTimeout(finish, 1250); // Retained animation-event fallback only.
-  }
   function showPlayButton() {
     playButton.hidden = false;
     video.controls = true;
     playButton.textContent = 'Play video';
     // Keep the existing poster and manual control accessible if autoplay fails.
-    reveal();
   }
   function mediaError() {
     if (candidateIndex < videoCandidates.length - 1) {
@@ -75,7 +60,6 @@
     if (started || playPending || (needsGesture && !userGesture)) return;
     if (!video.paused) {
       started = true;
-      reveal();
       return;
     }
     playPending = true;
@@ -104,15 +88,11 @@
     needsGesture = false;
     video.controls = false;
     playButton.hidden = true;
-    reveal();
   });
   video.addEventListener('error', mediaError);
-  hero.querySelector('.doors > div:last-child')?.addEventListener('animationend', event => {
-    if (event.animationName === 'rightOpen') finish();
-  });
   // No pause, seek, reveal hold, playback-rate change, or automatic restart.
   window.addEventListener('pageshow', event => {
     if (event.persisted && video.paused) { started = false; requestPlayback(); }
   });
-  loadCandidate();
+  requestPlayback();
 })();

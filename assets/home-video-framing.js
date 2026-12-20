@@ -1,5 +1,14 @@
-(() => {
-  const video = document.getElementById('home-introduction-video');
+((bindFraming) => {
+  // Set the approved initial crop as soon as the parser inserts the video.
+  // Waiting for deferred scripts can expose a top-aligned poster for one paint.
+  const observer = new MutationObserver(() => {
+    const video = document.getElementById('home-introduction-video');
+    if (!video) return;
+    observer.disconnect();
+    bindFraming(video);
+  });
+  observer.observe(document, { childList: true, subtree: true });
+})(function bindFraming(video) {
   const tabletAndLaptop = matchMedia('(768px <= width <= 1280px)');
   let frame;
 
@@ -31,4 +40,4 @@
   tabletAndLaptop.addEventListener('change', sync);
   for (const event of ['playing', 'pause', 'seeked']) video.addEventListener(event, sync);
   sync();
-})();
+});
