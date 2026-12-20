@@ -10,7 +10,9 @@
     const interior = Math.min(1, Math.max(0, (time - 4) / 2.5));
     const headroom = 0.11 + 0.14 * interior * interior * (3 - 2 * interior);
     // Cap the top crop in source-frame coordinates, even on short viewports.
-    const croppedHeight = 1 - video.clientHeight * video.videoWidth / (video.clientWidth * video.videoHeight);
+    // The poster and both video sources are 16:9, even before metadata arrives.
+    const aspect = video.videoHeight ? video.videoWidth / video.videoHeight : 16 / 9;
+    const croppedHeight = 1 - video.clientHeight * aspect / video.clientWidth;
     const vertical = croppedHeight > 0 ? Math.min(50 + 50 * eased, 100 * headroom / croppedHeight) : 50;
     video.style.setProperty('object-position', `${50 + 5 * eased}% ${vertical}%`, 'important');
   }

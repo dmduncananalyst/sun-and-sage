@@ -363,3 +363,6 @@ html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.
     margin-block-end: 0 !important;
   }
 }
+
+/* Keep the homepage video visible from the poster through playback. */
+main.ss22-home .videoHero > .doors { display: none !important; }
