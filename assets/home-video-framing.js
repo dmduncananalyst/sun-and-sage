@@ -10,6 +10,7 @@
   observer.observe(document, { childList: true, subtree: true });
 })(function bindFraming(video) {
   const tabletAndLaptop = matchMedia('(768px <= width <= 1280px)');
+  const mobile = matchMedia('(max-width: 760px), (max-width: 1023px) and (orientation: landscape) and (pointer: coarse)');
   let frame;
 
   function positionVideo(time) {
@@ -33,10 +34,19 @@
 
   function sync() {
     cancelAnimationFrame(frame);
+    if (mobile.matches) {
+      // One fixed crop for the full walk. Only viewport changes can alter the fit.
+      video.style.setProperty('object-position', '40% 50%', 'important');
+      video.style.setProperty('object-fit', video.clientWidth * 9 > video.clientHeight * 16 ? 'contain' : 'cover', 'important');
+      return;
+    }
+    video.style.removeProperty('object-fit');
     if (tabletAndLaptop.matches) update();
     else video.style.removeProperty('object-position');
   }
 
+  window.addEventListener('resize', () => { if (mobile.matches) sync(); });
+  mobile.addEventListener('change', sync);
   tabletAndLaptop.addEventListener('change', sync);
   for (const event of ['playing', 'pause', 'seeked']) video.addEventListener(event, sync);
   sync();

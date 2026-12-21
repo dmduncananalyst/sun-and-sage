@@ -364,5 +364,98 @@ html body.ss18 main#main#main#main#main#main#main#main#main#main#main#main#main.
   }
 }
 
-/* Keep the homepage video visible from the poster through playback. */
-main.ss22-home .videoHero > .doors { display: none !important; }
+/* Match the Grants surface without changing individual cards or navigation. */
+html body.ss18 main#main#main#main#main#main#main#main#main:has(.full-card-panel,.blog-category-panel,.dd-contact-cards,.ss-city-card-grid,.guide-grid) {
+  background:#f8f7f3!important;
+}
+html body.ss18 main#main#main#main#main#main#main#main#main :is(.full-card-panel,.considerations-grid,.loanHubGrid,.dd-contact-cards,.ss-city-card-grid,.guide-grid) {
+  background:transparent!important;
+}
+html body.ss18 main#main#main#main#main#main#main#main#main:has(.full-card-panel) > .loanHubHero {
+  background:#fff!important;
+}
+html body.ss18 main#main#main#main#main#main#main#main#main.lifeChangesPage .final-static-answer-copy p {
+  text-align:center!important;
+}
+
+html body.ss18 main#main#main#main#main#main#main#main#main :is(.ss21-facts,.ss90-eval-grid,.ss22-services,.homePortfolioVideos,.ss24-reviews,.ss24-property-reviews,.ss34-platform-inner,.portfolioParentGrid,.ss43-detail-grid,.ss43-process-grid) {
+  background-color:#f8f7f3!important;
+}
+
+/* Reveal the same unfiltered frame throughout the door animation. */
+html body.ss18 main#main#main#main#main#main#main#main#main#main.ss22-home .videoHero.v15-video-hero::after {
+  content:none!important;
+}
+html body.ss18 main#main#main#main#main#main#main#main#main#main.ss22-home .videoHero.v15-video-hero > video {
+  clip-path:none!important;
+  filter:none!important;
+  transition:none!important;
+}
+html body.ss18 main#main#main#main#main#main#main#main#main#main.ss22-home .videoHero.v15-video-hero .doors > div {
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+
+/* Keep the door leaves and handles, without the stationary frame over the film. */
+html body.ss18 main#main#main#main#main#main.ss22-home .videoHero .doors::before,
+html body.ss18 main#main#main#main#main#main.ss22-home .videoHero .doors::after {
+  content:none!important;
+}
+
+/* The guest-ready photo contains two 57px matte strips in its 1050px source. */
+html body.ss18 main#main#main#main#main#main .propertyCollageHero > figure:nth-of-type(2) {
+  overflow:hidden!important;
+}
+html body.ss18 main#main#main#main#main#main .propertyCollageHero > figure:nth-of-type(2) > img {
+  scale:1.13!important;
+  transform-origin:center!important;
+}
+
+/* Reserve a fixed field of view for the full walk on tall phones. */
+@media (max-width:760px) and (orientation:portrait) {
+  html body.ss18 main#main#main#main#main#main.ss22-home .videoHero > #home-introduction-video {
+    box-sizing:border-box!important;
+    padding-block:max(0px, calc((100svh - var(--ss-header-height) - 140vw) / 2))!important;
+    background:#413e35!important;
+  }
+}
+
+.f4-matrix .lender-phone { display:none }
+/* Only two-column question and response tables stack on phones. */
+@media (max-width: 599px) {
+  html body.ss18 main#main#main#main#main .f4-matrix-wrap:has(thead th:nth-child(2):last-child) {
+    margin-inline:auto!important;
+    width:100%!important;
+    overflow:visible!important;
+  }
+  html body.ss18 main#main#main#main#main .f4-matrix:has(thead th:nth-child(2):last-child) {
+    display:block!important;
+    inline-size:100%!important;
+    margin-inline:auto!important;
+    min-width:0!important;
+    --rule:1px solid #d9d1c2;
+    & :is(thead,tbody,tr,th,td) {
+      display:block!important;
+      box-sizing:border-box!important;
+      width:100%!important;
+      min-width:0!important;
+      text-align:center!important;
+      border:0!important;
+      white-space:normal!important;
+      overflow-wrap:anywhere;
+    }
+    & thead th:first-child {padding:12px!important;font-size:16px!important}
+    & thead th:nth-child(2) {display:none!important}
+    & .lender-wide {display:none!important}
+    & .lender-phone {display:inline!important}
+    & tbody tr + tr {border-top:var(--rule)!important}
+    & tbody th {padding:14px 10px 2px!important;font-weight:600!important}
+    & tbody td {padding:2px 10px 14px!important}
+    & tbody :is(th,td) {font-size:16px!important;line-height:1.5!important}
+  }
+}
+
+/* Avoid an empty strip when localized lender copy is taller than the photo. */
+html body.ss18 main#main#main#main#main .v7-lender-hero > figure.v27-photo-frame {
+  align-self:center!important;
+}

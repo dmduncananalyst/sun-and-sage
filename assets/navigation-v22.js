@@ -1,3 +1,43 @@
+// File previews have no server to resolve directory indexes.
+if (location.protocol === 'file:') {
+  const siteRoot = new URL('../', document.currentScript.src);
+  function resolvePreviewLink(link) {
+    const raw = link.getAttribute('href');
+    // A base element points at the repository root, even on nested pages.
+    if (raw?.startsWith('#') || raw?.startsWith('?')) {
+      link.href = new URL(raw, location.href).href;
+      return;
+    }
+    if (!raw || /^(?:[a-z][\w+.-]*:|\/\/|#|\?)/i.test(raw)) return;
+    const target = raw.startsWith('/') ? new URL(raw.slice(1), siteRoot) : new URL(raw, document.baseURI);
+    if (!target.href.startsWith(siteRoot.href)) return;
+    if (target.pathname.endsWith('/')) target.pathname += 'index.html';
+    if (raw.startsWith('/') || target.pathname.endsWith('/index.html')) link.href = target.href;
+  }
+  document.querySelectorAll('a[href]').forEach(resolvePreviewLink);
+  new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'attributes') resolvePreviewLink(record.target);
+      for (const node of record.addedNodes) {
+        if (node.matches?.('a[href]')) resolvePreviewLink(node);
+        node.querySelectorAll?.('a[href]').forEach(resolvePreviewLink);
+      }
+    }
+  }).observe(document.documentElement, {subtree:true, childList:true, attributeFilter:['href']});
+}
+// Keep the canonical home path on the web, including localized home pages.
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  const root = new URL('../', document.currentScript.src);
+  document.querySelectorAll('a[href]').forEach(link => {
+    const url = new URL(link.href, location.href);
+    if (!url.href.startsWith(root.href)) return;
+    const route = url.pathname.slice(root.pathname.length);
+    if (/^(?:[a-z]{2}(?:-[A-Z]{2})?\/)?index\.html$/.test(route)) {
+      url.pathname = url.pathname.slice(0, -10);
+      link.href = url.href;
+    }
+  });
+}
 (()=>{'use strict';
 const header=document.querySelector('#dd-header');if(!header)return;
 const nav=header.querySelector('#dd-navigation'),toggle=header.querySelector('.dd-menu-toggle');if(!nav||!toggle)return;
