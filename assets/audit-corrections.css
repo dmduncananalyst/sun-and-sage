@@ -459,3 +459,9 @@ html body.ss18 main#main#main#main#main#main .propertyCollageHero > figure:nth-o
 html body.ss18 main#main#main#main#main .v7-lender-hero > figure.v27-photo-frame {
   align-self:center!important;
 }
+
+html body.ss18 #main .qseo-cta p a.dd-work-inline {
+  color: #247aad !important;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}

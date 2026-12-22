@@ -200,3 +200,9 @@ main#main:has(> .blog-category-mobile-pages) :is(.blog-category-pagination, arti
     align-items: stretch !important;
   }
 }
+
+@media (width < 768px) {
+  .blog-category-photo picture img[src$="/commercial-real-estate.webp"] {
+    object-position: 50% 68%;
+  }
+}

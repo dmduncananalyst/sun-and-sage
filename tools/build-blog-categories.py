@@ -17,6 +17,7 @@ CATEGORIES = (
     'buying-a-home', 'selling-a-home', 'real-estate-market', 'real-estate-investing',
     'property-management', 'mortgage-financing', 'interior-design', 'homeownership',
     'sfv-la-living', 'sfv-la-events-activities',
+    'sfv-la-schools-childcare', 'commercial-real-estate',
 )
 CARD = re.compile(r'<article\b[^>]*class="[^"]*\bloanHubItem\b[^"]*"[^>]*>.*?</article>', re.S)
 TOPIC = re.compile(r'<div class="topic"[^>]*>(.*?)</div>', re.S)
@@ -91,6 +92,13 @@ def metadata(lang, index, page, labels):
     choices = [value for value in opportunities if 140 <= len(value) <= 160]
     if not choices:
         raise ValueError(f'{lang} description length: {topic} {page}: {[len(x) for x in opportunities]}')
+    if lang == 'en' and page == 1:
+        descriptions = {
+            'sfv-la-schools-childcare': 'Find school enrollment dates, childcare information, and guidance on educational options for families in the San Fernando Valley and Los Angeles.',
+            'commercial-real-estate': 'Read about commercial properties in the San Fernando Valley and Los Angeles, including retail vacancies, new legislation, and grocery store redevelopment.',
+        }
+        if CATEGORIES[index] in descriptions:
+            return candidates[0], descriptions[CATEGORIES[index]]
     return candidates[0], choices[0]
 
 
@@ -123,6 +131,16 @@ def category_head(html, lang, pagefile, title, description, alternates, paths):
     html, found = ALTERNATES.subn(lambda _: tags, html, count=1)
     if found != 1:
         raise ValueError(f'Missing hreflang block in {lang}')
+    def page_schema(match):
+        data = json.loads(match[2])
+        if data.get('@type') != 'WebPage':
+            return match[0]
+        data.update(name=title, description=description, url=canonical)
+        return match[1] + json.dumps(data, ensure_ascii=False) + match[3]
+
+    html = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',
+                  page_schema, html, flags=re.S)
+
     def locale(match):
         cfg = json.loads(match[2])
         cfg.update(path=pagefile, alternatePaths=paths)
@@ -174,10 +192,19 @@ def mobile_pagers(lang, category, page, card_count, total_cards, labels):
 
 def gallery(lang, labels):
     tiles = []
+    photo_alts = {
+        'sfv-la-living': 'Traffic beneath an Interstate 405 North sign descending toward the San Fernando Valley and distant mountains',
+        'sfv-la-schools-childcare': 'Preschool children building a wooden block bridge together',
+        'commercial-real-estate': 'Restaurant, florist, optician, and bakery storefronts along a San Fernando Valley street',
+    } if lang == "en" else {}
     for category, topic in zip(CATEGORIES, labels[0]):
         url = route(lang, filename(category))
         label = f'{labels[1]} · {topic}'
-        tiles.append(f'<li><a class="blog-category-tile" href="{url}" aria-label="{escape(label)}"><div class="blog-category-panel" dir="auto"><h2>{escape(topic)}</h2><span class="blog-category-view">{escape(labels[1])}</span></div><div class="blog-category-photo"><img src="assets/blog-category-photos/{category}.webp" alt="" width="900" height="675" decoding="async"></div></a></li>')
+        alt = escape(photo_alts.get(category, ""))
+        photo = f'<img src="assets/blog-category-photos/{category}.webp" alt="{alt}" width="900" height="675" decoding="async">'
+        if lang == "en" and category in ("sfv-la-schools-childcare", "commercial-real-estate"):
+            photo = f'<picture><source media="(width < 768px)" srcset="assets/blog-category-photos/{category}-mobile.webp">{photo}</picture>'
+        tiles.append(f'<li><a class="blog-category-tile" href="{url}" aria-label="{escape(label)}"><div class="blog-category-panel" dir="auto"><h2>{escape(topic)}</h2><span class="blog-category-view">{escape(labels[1])}</span></div><div class="blog-category-photo">{photo}</div></a></li>')
     return '<ul class="blog-category-tiles">' + ''.join(tiles) + '</ul>'
 
 
@@ -214,7 +241,11 @@ def build():
             if key in seen or not (ROOT / urlsplit(card_destination(card)).path.lstrip('/')).is_file():
                 raise ValueError(f'Duplicate or missing article destination: {lang} {key}')
             seen.add(key)
-            grouped[lang][assignments[key]].append(card)
+            # Keep the original local category until a translated landing page is available.
+            category = assignments[key]
+            if category == 'sfv-la-schools-childcare' and len(labels[lang][0]) <= 10:
+                category = 'sfv-la-living'
+            grouped[lang][category].append(card)
         pages[lang] = {category: (len(cards) + PER_PAGE - 1) // PER_PAGE for category, cards in grouped[lang].items()}
 
     destinations = {lang: [] for lang in labels}
@@ -225,11 +256,12 @@ def build():
         main, originals = archives[lang]
         base_main = main[0]
         first, last = originals[0].start(), originals[-1].end()
-        if any(not entries for entries in grouped[lang].values()):
+        available = CATEGORIES[:len(text[0])]
+        if any(not grouped[lang][key] for key in available):
             raise ValueError(f'Every category needs at least one archive card in {lang}.')
         landing_main = base_main[:first].split('</section>', 1)[0] + '</section>' + gallery(lang, text) + '</main>'
         output[route(lang, 'blog.html')] = (template[:main.start()] + landing_main + template[main.end():]).replace('</head>', css + '</head>', 1)
-        for index, category in enumerate(CATEGORIES):
+        for index, category in enumerate(available):
             total = pages[lang][category]
             for page in range(1, total + 1):
                 pagefile = filename(category, page)
@@ -245,7 +277,7 @@ def build():
                 section = section.replace('</main>', desktop + mobile + '</main>', 1)
                 title, desc = metadata(lang, index, page, text)
                 alternates = {code: route(code, pagefile) for code in labels if pages[code][category] >= page}
-                paths = {code: pagefile if code in alternates else filename(category) for code in labels}
+                paths = {code: pagefile if code in alternates else (filename(category) if pages[code][category] else "blog.html") for code in labels}
                 html = template[:main.start()] + section + template[main.end():]
                 script = '<script defer src="assets/blog-category-pagination.js"></script>\n'
                 output[destination] = category_head(html, lang, pagefile, title, desc, alternates, paths).replace('</head>', css + script + '</head>', 1)
