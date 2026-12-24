@@ -49,7 +49,7 @@
     const candidates = [...document.querySelectorAll('main a, main button')];
     reused = candidates.filter(el => cfg.reuseTexts.includes(normalizedText(el)));
   }
-  if (!cfg.inline) {
+  if (!cfg.inline && !document.querySelector('main[data-informational-blog]')) {
     if (reused.length) reused.forEach(el => makeTrigger(el));
     else if (!document.querySelector('main [data-sun-conversation-open="true"]')) makeTrigger(null);
   }

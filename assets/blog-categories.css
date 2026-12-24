@@ -206,3 +206,10 @@ main#main:has(> .blog-category-mobile-pages) :is(.blog-category-pagination, arti
     object-position: 50% 68%;
   }
 }
+
+@layer blog-category-type {
+  html[lang="en"] main#main .loanHubGrid:has(img[src*="blog-20261223/"]) {
+    grid-auto-rows: 1fr !important;
+    align-items: stretch !important;
+  }
+}

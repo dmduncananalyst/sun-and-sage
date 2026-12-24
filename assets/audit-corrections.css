@@ -465,3 +465,49 @@ html body.ss18 #main .qseo-cta p a.dd-work-inline {
   text-decoration: underline;
   text-underline-offset: .16em;
 }
+
+/* Each row takes the intrinsic size of the largest action in this group. */
+html body.ss18 #main .ss4711-copy .event-action-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 24px auto;
+}
+/* Override the five-ID article paragraph rule in the reading stylesheet. */
+html body.ss18 main#main#main#main#main#main.ss4711-article .ss4711-copy .event-action-group > p.event-action {
+  margin: 0 !important;
+  min-width: 0;
+  align-items: stretch !important;
+}
+html body.ss18 #main .ss4711-copy .event-action-group > .event-action > .v4-button {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  width: 100% !important;
+  overflow-wrap: anywhere;
+}
+
+/* Place the caption inside the visible picture, above the portrait letterbox. */
+@media (max-width: 760px) and (orientation: portrait) {
+  html body.ss18 main#main#main#main#main#main.ss22-home .videoHero > .videoHeroTitle {
+    top: auto !important;
+    bottom: calc(max(0px, 50% - 70vw) + min(12vw, 10%)) !important;
+    transform: none !important;
+    padding-block: 0 !important;
+    height: auto !important;
+    text-align: center !important;
+  }
+}
+
+/* Dated blog articles only. Other reading pages share the article template. */
+@media (min-width: 1024px) {
+  html body.ss18 main#main#main#main#main#main.ss4711-article:has(.ss4711-date) :is(h1,h2,h3,h4,h5,h6) {
+    text-align: center !important;
+    margin-inline: auto !important;
+  }
+}

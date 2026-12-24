@@ -1,8 +1,9 @@
 (() => {
   'use strict';
-  for (const prefix of ['', 'zillow-', 'property-taxes-', 'closing-dates-', 'adu-law-2027-']) {
+  for (const prefix of ['', 'zillow-', 'property-taxes-', 'closing-dates-', 'adu-law-2027-', 'million-home-']) {
     const dialog = document.getElementById(prefix + 'guide-request');
     const openButton = document.getElementById(prefix + 'guide-open');
+    if (!dialog || !openButton) continue;
     const form = dialog.querySelector('.hs-form-frame');
     const formViewport = form.closest('.guide-form-viewport');
     const confirmation = document.getElementById(prefix + 'guide-confirmation');
