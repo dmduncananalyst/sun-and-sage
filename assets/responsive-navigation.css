@@ -237,3 +237,12 @@ html:root body.ss18 main#main#main#main#main#main .portfolioParentCard .ddn-view
 html:root body.ss18 #dd-header:not(.is-compact) #dd-navigation#dd-navigation#dd-navigation{flex-wrap:nowrap!important;overflow:visible!important;scroll-behavior:auto!important;}
 #dd-header.has-nav-rail::after{display:none!important;}
 html:root body.ss18 #dd-header :is(#dd-navigation,.dd-panel,.dd-flyout-panel),#dd-language-menu,.dd-menu-backdrop{animation:none!important;transition:none!important;transform:none!important;}
+
+/* Reserve the Rise wordmark before the navigation script places the mobile tools. */
+@media (max-width:599px){
+ #dd-header.dd-header{grid-template-areas:'brand rise' 'tools tools';grid-template-columns:minmax(0,1fr) auto;gap:0 20px;padding:6px var(--dd-gutter)}
+ #dd-header.dd-header>.dd-rise,#dd-header.dd-header>.dd-rise img{
+  display:block;width:92px!important;height:auto!important;aspect-ratio:439/138;
+  justify-self:end;align-self:center;animation:none!important;transition:none!important;transform:none!important
+ }
+}
