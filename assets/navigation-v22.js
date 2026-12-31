@@ -145,3 +145,22 @@ window.addEventListener('resize',()=>{if(innerWidth!==lastWidth){lastWidth=inner
 
 const current=new URL(location.href);header.querySelectorAll('a[href]').forEach(a=>{const url=new URL(a.href);if(url.pathname===current.pathname&&!url.hash)a.setAttribute('aria-current','page');});layout();
 })();
+
+
+// Resolve relative to the shared script, including on nested and translated pages.
+;(() => {
+  const policy = new URL('../privacy-policy.html', document.currentScript.src);
+  function addPrivacyLink() {
+    const legal = document.querySelector('#dd-site-footer .legal');
+    if (!legal || legal.querySelector('[data-privacy-link]')) return;
+    const link = document.createElement('a');
+    link.href = policy.href;
+    link.lang = 'en';
+    link.dataset.privacyLink = '';
+    link.textContent = 'Privacy Policy';
+    link.style.textDecoration = 'underline';
+    legal.append(' ', link);
+  }
+  document.addEventListener('DOMContentLoaded', addPrivacyLink);
+  window.addEventListener('load', addPrivacyLink);
+})();
