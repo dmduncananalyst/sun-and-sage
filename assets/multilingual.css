@@ -11,26 +11,52 @@
 #dd-header .dd-language-selector select{appearance:auto;width:auto;min-width:0;max-width:132px;margin:0;padding:6px 1px;border:0;border-radius:0;background:transparent;color:inherit;font:400 12px/1.4 Arial,Helvetica,sans-serif;cursor:pointer}
 #dd-header .dd-language-selector select:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:599px){
- #dd-header.is-compact .dd-header-tools{display:grid;grid-template-columns:max-content max-content max-content max-content;align-items:center;justify-content:space-between;width:calc(100% + 8px);max-width:calc(100% + 8px);margin-inline:-4px;gap:6px;text-size-adjust:100%;-webkit-text-size-adjust:100%}
- #dd-header.is-compact .dd-header-tools>.dd-feature,#dd-header.is-compact .dd-header-tools .dd-feature-trigger{min-width:0;max-width:100%}
- #dd-header.is-compact .dd-header-tools .dd-feature-trigger span{flex:none;overflow:visible;text-overflow:clip;white-space:nowrap}
- #dd-header.is-compact .dd-header-tools .dd-feature-trigger{font-size:clamp(14px,4.1vw,16px);line-height:1.4;min-height:44px;gap:4px;letter-spacing:0}
- #dd-header.is-compact .dd-header-tools .dd-feature-trigger svg,#dd-header.is-compact .dd-language-selector svg{width:18px;height:18px}
- #dd-header.is-compact .dd-language-selector{position:relative;min-width:0;width:max-content;max-width:100%;gap:3px;min-height:44px;justify-self:start}
- #dd-header.is-compact .dd-language-selector select{appearance:none;-webkit-appearance:none;box-sizing:border-box!important;flex:0 0 var(--dd-language-width,76px)!important;width:var(--dd-language-width,76px)!important;min-width:var(--dd-language-width,76px)!important;max-width:var(--dd-language-width,76px)!important;font-size:16px;line-height:1.4;min-height:44px;padding:8px 18px 8px 0}
- #dd-header.is-compact .dd-language-selector::after{content:"";position:absolute;right:5px;top:50%;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
- #dd-header.is-compact .dd-header-tools .dd-menu-toggle{margin:0;width:max-content;min-width:clamp(44px,13.8vw,54px);min-height:44px;padding:8px 5px;white-space:nowrap;justify-content:center;align-items:center;text-align:center}
+ #dd-header:lang(zh){--language-label:4em}
+ #dd-header:lang(ko){--language-label:3em}
+ #dd-header:lang(hy){--language-label:4.5em}
+ #dd-header:lang(fa){--language-label:3.4em}
+ #dd-header:lang(es),#dd-header:lang(ru),#dd-header:lang(tl){--language-label:4em}
+ #dd-header:lang(te),#dd-header:lang(ar){--language-label:3.7em}
+ /* Place the controls from the parsed markup, before the navigation controller runs. */
+ #dd-header.dd-header{
+  --edge:4px;--space:6px;
+  grid-template-areas:'brand rise' 'tools tools';
+  grid-template-columns:minmax(0,1fr) var(--rise-width);
+  grid-template-rows:auto minmax(44px,auto);
+  column-gap:20px;padding-inline:var(--dd-gutter);
+ }
+ #dd-header.dd-header>.dd-contact-strip,#dd-header.dd-header:not(.menu-is-open) #dd-navigation{display:none}
+ #dd-header.dd-header .dd-header-tools{
+  grid-area:tools;display:flex;align-items:center;justify-content:space-between;
+  gap:var(--space);margin-inline:calc(-1 * var(--edge));
+  width:calc(100% + 2 * var(--edge));min-width:0;
+ }
+ #dd-header.dd-header .dd-header-tools>*{direction:ltr}
+ #dd-header.dd-header .dd-menu-toggle{
+  display:flex;flex:none;border:1px solid var(--dd-sage);background:#fff;color:var(--dd-sage);
+  font:500 11px/1.4 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase
+ }
+ #dd-header.dd-header .dd-header-tools>.dd-feature,#dd-header.dd-header .dd-header-tools .dd-feature-trigger{min-width:0;max-width:100%}
+ #dd-header.dd-header .dd-header-tools .dd-feature-trigger span{flex:none;overflow:visible;text-overflow:clip;white-space:nowrap}
+ #dd-header.dd-header .dd-header-tools .dd-feature-trigger{font-size:clamp(14px,4.1vw,16px);line-height:1.4;min-height:44px;gap:4px;letter-spacing:0}
+ #dd-header.dd-header .dd-header-tools .dd-feature-trigger svg,#dd-header.dd-header .dd-language-selector svg{width:18px;height:18px}
+ #dd-header.dd-header .dd-language-selector{position:relative;min-width:0;width:max-content;max-width:100%;gap:3px;min-height:44px;justify-self:start}
+ #dd-header.dd-header .dd-language-selector select{appearance:none;-webkit-appearance:none;box-sizing:border-box!important;flex:none;field-sizing:content;width:auto!important;min-width:0!important;max-width:none!important;font-size:16px;line-height:1.4;min-height:44px;padding:8px 20px 8px 0}
+ @supports not (field-sizing:content){#dd-header.dd-header .dd-language-selector select{width:calc(var(--language-label,3.5em) + 20px)!important}}
+ #dd-header.dd-header .dd-language-selector::after{content:"";position:absolute;right:5px;top:50%;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+ #dd-header.dd-header .dd-menu-toggle{margin:0;width:max-content;min-width:clamp(44px,13.8vw,54px);min-height:44px;padding:8px 5px;white-space:nowrap;justify-content:center;align-items:center;text-align:center}
+ #dd-header.dd-header .dd-menu-toggle[aria-expanded="true"]{padding-inline:2px;width:var(--closed-menu-width,max-content)}
 }
 @media(max-width:360px){
- #dd-header.is-compact .dd-header-tools{width:calc(100% + 12px);max-width:calc(100% + 12px);margin-inline:-6px;gap:4px}
- #dd-header.is-compact .dd-header-tools .dd-feature-trigger{font-size:14px;gap:3px}
- #dd-header.is-compact .dd-header-tools .dd-feature-trigger svg,#dd-header.is-compact .dd-language-selector svg{display:block;width:16px;height:16px}
+ #dd-header.dd-header{--edge:6px;--space:4px}
+ #dd-header.dd-header .dd-header-tools .dd-feature-trigger{font-size:14px;gap:3px}
+ #dd-header.dd-header .dd-header-tools .dd-feature-trigger svg,#dd-header.dd-header .dd-language-selector svg{display:block;width:16px;height:16px}
 }
 @media(max-width:300px){
- #dd-header.is-compact .dd-header-tools{gap:3px}
- #dd-header.is-compact .dd-header-tools .dd-feature-trigger{font-size:13px}
- #dd-header.is-compact .dd-language-selector select{font-size:14px}
- #dd-header.is-compact .dd-header-tools .dd-feature-trigger svg,#dd-header.is-compact .dd-language-selector svg{width:14px;height:14px}
+ #dd-header.dd-header .dd-header-tools{gap:3px}
+ #dd-header.dd-header .dd-header-tools .dd-feature-trigger{font-size:13px}
+ #dd-header.dd-header .dd-language-selector select{font-size:14px}
+ #dd-header.dd-header .dd-header-tools .dd-feature-trigger svg,#dd-header.dd-header .dd-language-selector svg{width:14px;height:14px}
 }
 
 /* The language name follows the existing Home and Search text metrics. */
@@ -40,12 +66,12 @@
   }
 }
 @media (360px < width < 600px) {
-  html:root body #dd-header.is-compact .dd-language-selector select {
+  html:root body #dd-header.dd-header .dd-language-selector select {
     font-size: clamp(14px, 4.1vw, 16px) !important;
   }
 }
 @media (300px < width <= 360px) {
-  html:root body #dd-header.is-compact .dd-language-selector select {
+  html:root body #dd-header.dd-header .dd-language-selector select {
     font-size: 14px !important;
   }
 }
@@ -59,10 +85,10 @@
 }
 
 @media (max-width: 360px) {
-  html:is([lang="tl"],[lang="te"]) #dd-header.is-compact .dd-header-tools {
-    column-gap: 1px;
+  html:is([lang="tl"],[lang="te"]) #dd-header.dd-header {
+    --space: 1px;
   }
-  html:is([lang="tl"],[lang="te"]) #dd-header.is-compact .dd-header-tools .dd-menu-toggle {
+  html:is([lang="tl"],[lang="te"]) #dd-header.dd-header .dd-menu-toggle {
     padding-inline: 2px;
   }
 }

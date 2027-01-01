@@ -17,14 +17,6 @@
     wrap.append(globe,select);(document.querySelector('.dd-header-tools')||document.querySelector('header')||document.body).append(wrap);
   }
   const toolbar=document.querySelector('.dd-header-tools');
-  // Size the closed selector to its selected label, keeping the chevron nearby.
-  if(typeof getComputedStyle==='function'){
-    const measure=document.createElement('canvas').getContext?.('2d');
-    if(measure){
-      const sizeSelector=()=>{measure.font=getComputedStyle(select).font;select.style.setProperty('--dd-language-width',Math.ceil(measure.measureText(select.selectedOptions[0].textContent).width)+20+'px')};
-      sizeSelector();window.addEventListener('resize',()=>requestAnimationFrame(sizeSelector));document.fonts?.ready.then(()=>requestAnimationFrame(sizeSelector));
-    }
-  }
   if(toolbar&&!toolbar.contains(select)){const search=toolbar.querySelector('.dd-search');if(search)search.insertAdjacentElement('afterend',select.parentElement);else toolbar.append(select.parentElement)}
   function destination(code){
     const root=new URL(cfg.rootPrefix||('../'.repeat(cfg.path.split('/').length-1+(cfg.language==='en'?0:1))||'./'),location.href);

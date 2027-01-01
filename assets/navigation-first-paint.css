@@ -14,24 +14,36 @@
   }
 }
 
-@media (600px <= width < 1200px) {
-  html:root body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation {
-    container-type: inline-size;
+@media (min-width:600px) {
+  html:root body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation {
+    container-type: inline-size; --dd-spacing:134px; --dd-type:14px;
     --dd-menu-scale: .0199;
   }
 
-  html:root:lang(es) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0139; }
-  html:root:lang(fa) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0268; }
-  html:root:lang(hy) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0129; }
-  html:root:lang(zh) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0341; }
-  html:root:lang(ko) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0223; }
-  html:root:lang(tl) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0126; }
-  html:root:lang(te) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0149; }
-  html:root:lang(ru) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0148; }
-  html:root:lang(ar) body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0306; }
+  html:root:lang(es) body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0139; }
+  html:root:lang(fa) body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0268; }
+  html:root:lang(hy) body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0129; }
+  html:root:lang(zh) body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0341; }
+  html:root:lang(ko) body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0223; }
+  html:root:lang(tl) body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0126; }
+  html:root:lang(te) body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0149; }
+  html:root:lang(ru) body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0148; }
+  html:root:lang(ar) body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation { --dd-menu-scale: .0306; }
 
-  html:root body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation > a,
-  html:root body.ss18 #dd-header.is-tablet #dd-navigation#dd-navigation#dd-navigation > .dd-group > a {
-    font-size: min(14px, calc((100cqi - 134px) * var(--dd-menu-scale))) !important;
+  html:root body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation > a,
+  html:root body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation > .dd-group > a {
+    font-size: min(var(--dd-type), calc((100cqi - var(--dd-spacing)) * var(--dd-menu-scale))) !important;
+  }
+}
+
+/* Allow for the wider gaps and uppercase labels in the desktop row. */
+@media (min-width:1200px) {
+  html:root body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation {
+    --dd-spacing:266px;
+    --dd-type:13px;
+  }
+  html:root body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation > a,
+  html:root body.ss18 #dd-header.dd-header #dd-navigation#dd-navigation#dd-navigation > .dd-group > a {
+    font-size:min(var(--dd-type),calc((100cqi - var(--dd-spacing)) * var(--dd-menu-scale) * .81))!important;
   }
 }
