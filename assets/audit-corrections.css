@@ -606,3 +606,12 @@ html body.ss18 #main .ss4711-copy .event-action-group > .event-action > .v4-butt
     }
   }
 }
+/* Center dropdown links without changing the compact mobile menu. */
+@layer arrival {
+  @media (min-width: 600px) {
+    #dd-header:not(.is-compact) #dd-navigation > .dd-group > .dd-panel a {
+      justify-content: center !important;
+      text-align: center !important;
+    }
+  }
+}
